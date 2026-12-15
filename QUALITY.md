@@ -1,5 +1,7 @@
 # Verification — Visual Catalog 7.0 candidate
 - Static: pinned nine upstream HTML effects, no remote script/link/fetch/iframe/microphone dependencies found; embedded script syntax parsing, static WebP previews, cache manifest and unique IDs checked.
+- Mock DOM/canvas smoke checks PASS: 12-card startup, single isolated iframe mount, ready handshake, ignoring messages from a foreign source, shader error fallback, native play, Escape returns to gallery, Spanish language selection. QR regression test PASS: encoder quiet zone, default 30s/8s timer, mode cancellation, six sizes and five effects, persistence and invalid URL recovery.
+- Preview deployment for commit 435dab4e14cc6dbbec1a083b8871dcbbdbd7f8e9 confirmed successful on Cloudflare. Vendored folder: 20 files, 855,688 bytes.
 - Browser, actual GPU performance, shader compilation, physical screen capture, offline unzip, full localization and real QR scanning: NOT_RUN. External effect failure falls back to static preview. No claim of browser certification.
 
 # Verification — Audio Visual React 6.0 release candidate

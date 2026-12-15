@@ -2594,3 +2594,5 @@ body.avr-external .studio-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:850px){.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:570px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.catalog-header{align-items:flex-start;padding:12px}.catalog-nav{justify-content:flex-end;gap:4px}.catalog-nav button,.catalog-nav select{font-size:11px;padding:6px 8px}.catalog-main{padding:18px 14px}.catalog-title{align-items:flex-start;flex-direction:column}.catalog-bottom{flex-wrap:wrap;padding:10px 14px}.catalog-actions{margin-left:auto}.catalog-bottom a{display:none}.catalog-title p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#external-visual iframe{transition:none}}
+
+body.avr-gallery{cursor:auto!important}body.avr-gallery .catalog-card,body.avr-gallery button,body.avr-gallery select{cursor:pointer}
