@@ -192,38 +192,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const DEFAULT_AVATAR = "assets/ema-portrait.jpg";
 
   // App State — Overlays (Default FALSE for pristine studio canvas)
-  let isTextVisible = localStorage.getItem('broadcast_show_text') === 'true';
-  let currentTextSize = localStorage.getItem('broadcast_text_size') || 'm';
-  let isProfileVisible = localStorage.getItem('broadcast_show_profile') === 'true';
-  let profileAvatarSrc = localStorage.getItem('broadcast_profile_img') || DEFAULT_AVATAR;
+  let isTextVisible = safeStorageGet('broadcast_show_text') === 'true';
+  let currentTextSize = safeStorageGet('broadcast_text_size') || 'm';
+  let isProfileVisible = safeStorageGet('broadcast_show_profile') === 'true';
+  let profileAvatarSrc = safeStorageGet('broadcast_profile_img') || DEFAULT_AVATAR;
 
   // App State — Clock Widget
-  let isClockVisible = localStorage.getItem('broadcast_show_clock') === 'true';
-  let isClockSeconds = localStorage.getItem('broadcast_clock_seconds') !== 'false';
-  let isClockDate = localStorage.getItem('broadcast_clock_date') !== 'false';
+  let isClockVisible = safeStorageGet('broadcast_show_clock') === 'true';
+  let isClockSeconds = safeStorageGet('broadcast_clock_seconds') !== 'false';
+  let isClockDate = safeStorageGet('broadcast_clock_date') !== 'false';
 
   // App State — Unified Vertical Card
-  let isUnifiedStack = localStorage.getItem('broadcast_unified_stack') === 'true';
+  let isUnifiedStack = safeStorageGet('broadcast_unified_stack') === 'true';
 
   // App State — Media Station (Independent QR + Custom Image)
-  let isMediaVisible = localStorage.getItem('broadcast_show_media') === 'true';
-  let isQrEnabled = localStorage.getItem('broadcast_show_qr') !== 'false';
-  let isImgEnabled = localStorage.getItem('broadcast_show_img') === 'true';
-  let currentMediaSize = localStorage.getItem('broadcast_media_size') || 'm';
-  let customImgData = localStorage.getItem('broadcast_custom_img') || DEFAULT_AVATAR;
-  let isQrCtaVisible = localStorage.getItem('broadcast_show_qr_cta') === 'true';
-  let isQrUrlVisible = localStorage.getItem('broadcast_show_qr_url') === 'true';
+  let isMediaVisible = safeStorageGet('broadcast_show_media') === 'true';
+  let isQrEnabled = safeStorageGet('broadcast_show_qr') !== 'false';
+  let isImgEnabled = safeStorageGet('broadcast_show_img') === 'true';
+  let currentMediaSize = safeStorageGet('broadcast_media_size') || 'm';
+  let customImgData = safeStorageGet('broadcast_custom_img') || DEFAULT_AVATAR;
+  let isQrCtaVisible = safeStorageGet('broadcast_show_qr_cta') === 'true';
+  let isQrUrlVisible = safeStorageGet('broadcast_show_qr_url') === 'true';
 
-  let isSpectrogramVisible = localStorage.getItem('broadcast_show_spectrogram') === 'true';
+  let isSpectrogramVisible = safeStorageGet('broadcast_show_spectrogram') === 'true';
 
   // App State — Digital LED Marquee Ticker ("Farmacia" Style)
   const DEFAULT_MARQUEE_TEXT = "+++ EMANUELE BDC // ARTIFICIAL INTELLIGENCE DIALOGUES // LIVE BROADCAST +++";
-  let isMarqueeVisible = localStorage.getItem('broadcast_show_marquee') === 'true';
-  let marqueeText = localStorage.getItem('broadcast_marquee_text') || DEFAULT_MARQUEE_TEXT;
-  let marqueeColor = localStorage.getItem('broadcast_marquee_color') || 'theme';
-  let marqueeSize = localStorage.getItem('broadcast_marquee_size') || 'xxl';
-  let marqueeSpeed = localStorage.getItem('broadcast_marquee_speed') || 'normal';
-  let marqueePos = localStorage.getItem('broadcast_marquee_pos') || 'bottom';
+  let isMarqueeVisible = safeStorageGet('broadcast_show_marquee') === 'true';
+  let marqueeText = safeStorageGet('broadcast_marquee_text') || DEFAULT_MARQUEE_TEXT;
+  let marqueeColor = safeStorageGet('broadcast_marquee_color') || 'theme';
+  let marqueeSize = safeStorageGet('broadcast_marquee_size') || 'xxl';
+  let marqueeSpeed = safeStorageGet('broadcast_marquee_speed') || 'normal';
+  let marqueePos = safeStorageGet('broadcast_marquee_pos') || 'bottom';
 
   let isAutoRotating = true;
   let autoRotateTimer = null;
@@ -268,13 +268,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   window.safeStorageGet = safeStorageGet;
+  function safeStorageRemove(key) { try { localStorage.removeItem(key); } catch (_) {} }
 
   // --- 0. ACTIVE OVERLAYS COUNTER & MASTER ACTIONS ---
   function updateOverlaysCountBadge() {
     if (!activeOverlaysCount) return;
     let count = 0;
     if (isTextVisible) count++;
-    if (isMediaVisible) count++;
+    if (isMediaVisible && (isImgEnabled || (qrController && qrController.mode !== 'off'))) count++;
     if (isClockVisible) count++;
     if (isMarqueeVisible) count++;
     if (isSpectrogramVisible) count++;
@@ -447,7 +448,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 3. QR & MEDIA CARD (Independent QR and Custom Image) ---
+  // --- Independent QR overlay (image only) ---
+  const qrModeSelect = document.getElementById('qr-mode');
+  const qrSizeSelect = document.getElementById('qr-size');
+  const qrEffectSelect = document.getElementById('qr-effect');
+  const qrTrigger = document.getElementById('qr-trigger');
+  const qrController = window.AVRQr.create({
+    overlay: document.getElementById('qr-overlay'),
+    canvas: document.getElementById('qr-image'),
+    status: document.getElementById('qr-status'),
+    save: safeStorageSet, read: safeStorageGet
+  });
+  function syncQrControls() {
+    qrModeSelect.value = qrController.mode;
+    qrSizeSelect.value = qrController.size;
+    qrEffectSelect.value = qrController.effect;
+  }
+  syncQrControls();
+  qrModeSelect.addEventListener('change', () => {
+    qrController.setMode(qrModeSelect.value);
+    if (qrController.mode !== 'off' && !isMediaVisible) setMediaVisible(true);
+    updateOverlaysCountBadge();
+  });
+  qrSizeSelect.addEventListener('change', () => qrController.setSize(qrSizeSelect.value));
+  qrEffectSelect.addEventListener('change', () => qrController.setEffect(qrEffectSelect.value));
+  function triggerQr() {
+    if (qrController.mode === 'off') qrController.setMode('manual');
+    if (!isMediaVisible) setMediaVisible(true);
+    qrController.trigger(); syncQrControls(); updateOverlaysCountBadge();
+  }
+  qrTrigger.addEventListener('click', triggerQr);
+
+  // --- 3. CUSTOM IMAGE CARD ---
   function setMediaSize(size, updateStorage = true) {
     size = (size || 'm').toLowerCase();
     if (!['s', 'm', 'l'].includes(size)) size = 'm';
@@ -469,66 +501,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderMediaContent() {
+    qrController.configure(isMediaVisible, (inputQrLink ? inputQrLink.value.trim() : '') || DEFAULT_QR_URL);
     if (!mediaCard) return;
-
-    const hasAnyMedia = isQrEnabled || isImgEnabled;
-    const shouldShowCard = isMediaVisible && hasAnyMedia;
-
-    if (!shouldShowCard) {
-      mediaCard.classList.add('hidden');
-      return;
-    }
-
-    mediaCard.classList.remove('hidden');
-
-    // Dual media mode (both QR and Custom Image active)
-    const isDual = isQrEnabled && isImgEnabled;
-    mediaCard.classList.toggle('dual-media', isDual);
-
-    // 1. QR Code Sub-Block
-    if (mediaQrBlock) {
-      mediaQrBlock.classList.toggle('hidden', !isQrEnabled);
-      if (isQrEnabled && mediaQrContainer) {
-        mediaQrContainer.innerHTML = '';
-        const link = (inputQrLink ? inputQrLink.value.trim() : '') || DEFAULT_QR_URL;
-        safeStorageSet('broadcast_qr_url', link);
-
-        if (window.QRCode) {
-          try {
-            const qrSizes = { s: 76, m: 120, l: 176 };
-            const qrPixel = qrSizes[currentMediaSize] || 120;
-            new window.QRCode(mediaQrContainer, {
-              text: link,
-              width: qrPixel,
-              height: qrPixel,
-              colorDark: '#000000',
-              colorLight: '#ffffff',
-              correctLevel: window.QRCode.CorrectLevel.M
-            });
-          } catch (_) {}
-        }
-
-        if (mediaCta) {
-          mediaCta.classList.toggle('hidden', !isQrCtaVisible);
-          const ctaText = inputQrCta ? inputQrCta.value.trim() : '';
-          mediaCta.textContent = ctaText || 'SCAN TO CONNECT';
-        }
-
-        if (mediaUrl) {
-          mediaUrl.classList.toggle('hidden', !isQrUrlVisible);
-          const urlText = inputQrDisplayUrl ? inputQrDisplayUrl.value.trim() : '';
-          mediaUrl.textContent = urlText || 'emanuelebdc.com';
-        }
-      }
-    }
-
-    // 2. Custom Image Sub-Block
-    if (mediaImgBlock) {
-      mediaImgBlock.classList.toggle('hidden', !isImgEnabled);
-      if (isImgEnabled && mediaImgElement) {
-        mediaImgElement.src = customImgData;
-        if (imgPreviewThumb) imgPreviewThumb.src = customImgData;
-      }
+    mediaCard.classList.toggle('hidden', !(isMediaVisible && isImgEnabled));
+    mediaCard.classList.remove('dual-media');
+    if (mediaImgBlock) mediaImgBlock.classList.toggle('hidden', !isImgEnabled);
+    if (isImgEnabled && mediaImgElement) {
+      mediaImgElement.src = customImgData;
+      if (imgPreviewThumb) imgPreviewThumb.src = customImgData;
     }
   }
 
@@ -537,6 +517,7 @@ document.addEventListener('DOMContentLoaded', () => {
     safeStorageSet('broadcast_show_qr', isQrEnabled.toString());
     if (toggleQrEnable) toggleQrEnable.checked = isQrEnabled;
     if (mediaQrFields) mediaQrFields.classList.toggle('hidden', !isQrEnabled);
+    qrController.setMode(isQrEnabled ? 'auto' : 'off'); syncQrControls();
     renderMediaContent();
     showToast(isQrEnabled ? 'QR CODE: ON' : 'QR CODE: OFF');
   }
@@ -546,6 +527,7 @@ document.addEventListener('DOMContentLoaded', () => {
     safeStorageSet('broadcast_show_img', isImgEnabled.toString());
     if (toggleImgEnable) toggleImgEnable.checked = isImgEnabled;
     if (mediaImgFields) mediaImgFields.classList.toggle('hidden', !isImgEnabled);
+    if (isImgEnabled && !isMediaVisible) setMediaVisible(true);
     renderMediaContent();
     showToast(isImgEnabled ? 'CUSTOM IMAGE: ON' : 'CUSTOM IMAGE: OFF');
   }
@@ -570,7 +552,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (inputQrLink) {
     inputQrLink.addEventListener('input', () => {
-      if (isQrEnabled) renderMediaContent();
+      renderMediaContent();
     });
   }
 
@@ -600,6 +582,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (toggleMediaCard) toggleMediaCard.checked = isMediaVisible;
     if (groupMediaBody) groupMediaBody.style.display = isMediaVisible ? 'flex' : 'none';
     renderMediaContent();
+    updateOverlaysCountBadge();
     updateOverlaysCountBadge();
   }
   window.setMediaVisible = setMediaVisible;
@@ -976,8 +959,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- 5. DRAG & DROP WITH SPRING SETTLING ---
   function restoreCardPosition(element, storageKey) {
     if (!element) return;
-    const savedLeft = localStorage.getItem(`${storageKey}_left`);
-    const savedTop = localStorage.getItem(`${storageKey}_top`);
+    const savedLeft = safeStorageGet(`${storageKey}_left`);
+    const savedTop = safeStorageGet(`${storageKey}_top`);
     if (savedLeft !== null && savedTop !== null) {
       element.style.left = `${Math.min(window.innerWidth - 80, Math.max(10, parseFloat(savedLeft)))}px`;
       element.style.top = `${Math.min(window.innerHeight - 60, Math.max(10, parseFloat(savedTop)))}px`;
@@ -1330,23 +1313,23 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- 8. RESET LAYOUT ---
   if (btnQuickReset) {
     btnQuickReset.addEventListener('click', () => {
-      localStorage.removeItem('media_left');
-      localStorage.removeItem('media_top');
-      localStorage.removeItem('broadcast_media_size');
-      localStorage.removeItem('text_left');
-      localStorage.removeItem('text_top');
-      localStorage.removeItem('broadcast_text_size');
-      localStorage.removeItem('clock_left');
-      localStorage.removeItem('clock_top');
-      localStorage.removeItem('unified_left');
-      localStorage.removeItem('unified_top');
-      localStorage.removeItem('broadcast_unified_stack');
-      localStorage.removeItem('broadcast_show_marquee');
-      localStorage.removeItem('broadcast_marquee_text');
-      localStorage.removeItem('broadcast_marquee_color');
-      localStorage.removeItem('broadcast_marquee_size');
-      localStorage.removeItem('broadcast_marquee_speed');
-      localStorage.removeItem('broadcast_marquee_pos');
+      safeStorageRemove('media_left');
+      safeStorageRemove('media_top');
+      safeStorageRemove('broadcast_media_size');
+      safeStorageRemove('text_left');
+      safeStorageRemove('text_top');
+      safeStorageRemove('broadcast_text_size');
+      safeStorageRemove('clock_left');
+      safeStorageRemove('clock_top');
+      safeStorageRemove('unified_left');
+      safeStorageRemove('unified_top');
+      safeStorageRemove('broadcast_unified_stack');
+      safeStorageRemove('broadcast_show_marquee');
+      safeStorageRemove('broadcast_marquee_text');
+      safeStorageRemove('broadcast_marquee_color');
+      safeStorageRemove('broadcast_marquee_size');
+      safeStorageRemove('broadcast_marquee_speed');
+      safeStorageRemove('broadcast_marquee_pos');
       isMarqueeVisible = false;
       marqueeText = DEFAULT_MARQUEE_TEXT;
       marqueeColor = 'theme';
@@ -1364,6 +1347,7 @@ document.addEventListener('DOMContentLoaded', () => {
         mediaCard.style.bottom = '';
       }
       setMediaSize('m');
+      qrController.reset(); syncQrControls();
 
       if (textBanner) {
         textBanner.style.left = '';
@@ -1520,10 +1504,12 @@ document.addEventListener('DOMContentLoaded', () => {
         showToast('MICROPHONE ACTIVE');
         return true;
       }
+      throw new Error('Microphone API unavailable');
     } catch (_) {
       isMicActive = false;
       updateMicUI(false);
-      if (micPrompt) micPrompt.classList.add('hidden');
+      if (micPrompt) micPrompt.classList.remove('hidden');
+      showToast('MIC UNAVAILABLE · USE LOCALHOST / HTTPS AND ALLOW ACCESS');
       return false;
     }
   }
@@ -1557,7 +1543,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    if (pwaInstallBanner && localStorage.getItem('broadcast_pwa_dismissed') !== 'true') {
+    if (pwaInstallBanner && safeStorageGet('broadcast_pwa_dismissed') !== 'true') {
       pwaInstallBanner.classList.remove('hidden');
     }
   });
@@ -1643,11 +1629,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(document.activeElement?.tagName) || document.activeElement?.isContentEditable) return;
 
     const upperKey = e.key.toUpperCase();
 
-    if (upperKey === 'R') {
+    if (upperKey === 'Q') { if (!e.repeat) triggerQr(); }
+    else if (upperKey === 'R') {
       startAutoRotation();
       const info = engine.randomize();
       updateSceneUI(engine.currentSceneInfo, false);
@@ -1696,11 +1683,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- 12. INITIALIZATION ---
   try {
-    const savedShowMedia = localStorage.getItem('broadcast_show_media');
+    const savedShowMedia = safeStorageGet('broadcast_show_media');
     if (savedShowMedia !== null) isMediaVisible = savedShowMedia === 'true';
     if (toggleMediaCard) toggleMediaCard.checked = isMediaVisible;
 
-    const savedShowText = localStorage.getItem('broadcast_show_text');
+    const savedShowText = safeStorageGet('broadcast_show_text');
     if (savedShowText !== null) isTextVisible = savedShowText === 'true';
     if (toggleTextBanner) toggleTextBanner.checked = isTextVisible;
 
@@ -1708,10 +1695,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (profileUploadRow) profileUploadRow.classList.toggle('hidden', !isProfileVisible);
     if (profileUrlRow) profileUrlRow.classList.toggle('hidden', !isProfileVisible);
 
-    const savedQrUrl = localStorage.getItem('broadcast_qr_url');
+    const savedQrUrl = safeStorageGet('broadcast_qr_url');
     if (savedQrUrl && inputQrLink) inputQrLink.value = savedQrUrl;
 
-    const savedBannerText = localStorage.getItem('broadcast_banner_text');
+    const savedBannerText = safeStorageGet('broadcast_banner_text');
     if (savedBannerText && inputBannerText) inputBannerText.value = savedBannerText;
 
     if (toggleQrCta) toggleQrCta.checked = isQrCtaVisible;
@@ -1738,14 +1725,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (toggleMarquee) toggleMarquee.checked = isMarqueeVisible;
     if (inputMarqueeText) inputMarqueeText.value = marqueeText;
 
-    const savedAutohide = localStorage.getItem('broadcast_autohide_menu');
+    const savedAutohide = safeStorageGet('broadcast_autohide_menu');
     if (savedAutohide !== null) {
       isAutohideEnabled = savedAutohide === 'true';
       if (toggleAutohide) toggleAutohide.checked = isAutohideEnabled;
     }
   } catch (_) {}
 
-  const savedMotionStyle = localStorage.getItem('broadcast_motion_style');
+  const savedMotionStyle = safeStorageGet('broadcast_motion_style');
   if (savedMotionStyle) {
     setMotionStyle(savedMotionStyle);
   } else {
@@ -1800,7 +1787,7 @@ document.addEventListener('DOMContentLoaded', () => {
   requestAnimationFrame(loop);
 
   // Service Worker
-  if ('serviceWorker' in navigator) {
+  if ('serviceWorker' in navigator && location.protocol !== 'file:' && window.isSecureContext) {
     navigator.serviceWorker.register('./service-worker.js').catch(() => {});
   }
 });

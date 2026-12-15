@@ -1,0 +1,7 @@
+AUDIO VISUAL REACT 5.7.0
+PRIVATE / NON-COMMERCIAL USE ONLY
+1. Extract all files from the ZIP.
+2. Open index.html in Chrome, Edge, Firefox or Safari.
+3. For microphone access and PWA/local storage reliability, run START-MAC.command (macOS, Python 3 required) or START-WINDOWS.bat (Windows, Python 3 required), or run python3 START-LOCAL.py. Allow microphone access. Keep the launcher running. The server binds to 127.0.0.1 only.
+4. Enable QR CODE & MEDIA in settings. QR defaults to AUTO (30 seconds / 8 seconds). Choose S–XXXL, effect and link. Q toggles the QR; drag to position.
+No internet, API, npm or account is required for built-in visuals and QR generation. Online URLs need internet to open. Direct-file microphone access depends on browser permissions. See LICENSE and THIRD-PARTY-NOTICES.md.

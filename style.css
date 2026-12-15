@@ -2433,3 +2433,13 @@ body.theme-light .marquee-ticker.color-theme .marquee-text-chunk {
   font-size: 13px;
 }
 
+
+/* 5.7 QR: independent from the image card, square quiet zone included in the bitmap. */
+#qr-overlay { position:absolute; right:clamp(12px,3vw,40px); bottom:clamp(12px,3vw,40px); z-index:21; aspect-ratio:1; cursor:grab; touch-action:none; pointer-events:auto; background:transparent; }
+#qr-overlay[hidden] { display:none !important; }
+#qr-image { display:block; width:100%; height:100%; aspect-ratio:1; image-rendering:pixelated; background:#fff; }
+#qr-overlay:active { cursor:grabbing; }
+#qr-trigger { width:100%; }
+#qr-mode,#qr-size,#qr-effect { width:100%; }
+#media-card.hidden { display:none !important; }
+@media (prefers-reduced-motion: reduce) { #qr-image { animation:none !important; transition:none !important; } }

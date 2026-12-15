@@ -9,22 +9,22 @@
   
   <!-- Open Graph & Social Sharing -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://emanuelebdc.com/ideas/audio-visual-react/">
+  <meta property="og:url" content="https://audio-visual-react.pages.dev/">
   <meta property="og:site_name" content="Audio Visual React">
   <meta property="og:title" content="AUDIO VISUAL REACT — 3D Geometric Audio-Reactive Studio Visualizer">
   <meta property="og:description" content="Fullscreen 3D geometric audio visualizer, live stream overlay & stage backdrop with 5 geometric engines, Minimal & Turbo modes, and offline PWA capability.">
-  <meta property="og:image" content="https://emanuelebdc.com/ideas/audio-visual-react/assets/og-cover.jpg">
+  <meta property="og:image" content="https://audio-visual-react.pages.dev/assets/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AUDIO VISUAL REACT — 3D Geometric Audio-Reactive Studio Visualizer">
   <meta name="twitter:description" content="Fullscreen 3D geometric audio visualizer, live stream overlay & stage backdrop with 7 geometric engines, Minimal & Turbo modes, and offline PWA capability.">
-  <meta name="twitter:image" content="https://emanuelebdc.com/ideas/audio-visual-react/assets/og-cover.jpg">
+  <meta name="twitter:image" content="https://audio-visual-react.pages.dev/assets/og-cover.jpg">
 
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=560">
+  <link rel="stylesheet" href="style.css?v=570">
 </head>
 <body>
 
@@ -70,15 +70,11 @@
       </div>
     </div>
 
-    <!-- QR / Media Card (Supports QR, Custom Image, or Both Simultaneously) -->
+    <!-- Independent QR overlay: no visible text or decorative frame. -->
+    <div id="qr-overlay" hidden aria-hidden="true"><canvas id="qr-image" role="img" aria-label="QR code"></canvas></div>
+    <!-- Independent custom image card -->
     <div id="media-card" class="media-card hidden">
       <div id="media-items-container" class="media-items-container">
-        <!-- QR Sub-Block -->
-        <div id="media-qr-block" class="media-sub-block">
-          <div id="media-cta" class="media-cta hidden">SCAN TO CONNECT</div>
-          <div id="media-qr-container" class="media-qr-container"></div>
-          <div id="media-url" class="media-url hidden">emanuelebdc.com</div>
-        </div>
         <!-- Custom Image Sub-Block -->
         <div id="media-img-block" class="media-sub-block hidden">
           <img id="media-img-element" class="media-img-element" src="assets/ema-portrait.jpg" alt="Media" />
@@ -229,7 +225,7 @@
           <div class="ios-row-item">
             <div class="ios-row-info">
               <span class="ios-row-title">QR CODE & MEDIA</span>
-              <span class="ios-sublabel">Codice QR o foto profilo</span>
+              <span class="ios-sublabel">Attiva QR e/o immagine personalizzata</span>
             </div>
             <label class="toggle-switch">
               <input id="toggle-media-card" type="checkbox">
@@ -459,10 +455,49 @@
             <textarea id="input-banner-text" class="form-input form-textarea ios-input" rows="2" placeholder="Titolo broadcast..." maxlength="120">EMANUELE BDC // ARTIFICIAL INTELLIGENCE DIALOGUES</textarea>
           </div>
 
-          <!-- Input Destinazione QR Code -->
-          <div class="ios-row-item-col" style="margin-top: 10px;">
-            <span class="ios-sublabel">LINK DESTINAZIONE QR CODE</span>
+        </div>
+
+        <div class="ios-card-group">
+          <div class="ios-group-header"><span class="ios-group-title">QR CODE</span></div>
+          <div class="ios-row-item-col">
+            <label class="ios-sublabel" for="input-qr-link">LINK DESTINAZIONE</label>
             <input id="input-qr-link" class="form-input ios-input" type="url" placeholder="https://..." maxlength="160" value="https://emanuelebdc.com">
+          </div>
+          <div class="ios-row-item-col">
+            <label class="ios-sublabel" for="qr-mode">VISUALIZZAZIONE</label>
+            <select id="qr-mode" class="ios-dropdown-select">
+              <option value="off">OFF</option><option value="always">ALWAYS</option>
+              <option value="auto" selected>AUTO · 30s / 8s</option><option value="manual">MANUAL · Q</option>
+            </select>
+          </div>
+          <div class="ios-row-item-col">
+            <label class="ios-sublabel" for="qr-size">DIMENSIONE</label>
+            <select id="qr-size" class="ios-dropdown-select">
+              <option value="s">S</option><option value="m">M</option><option value="l">L</option>
+              <option value="xl" selected>XL</option><option value="xxl">XXL</option><option value="xxxl">XXXL</option>
+            </select>
+          </div>
+          <div class="ios-row-item-col">
+            <label class="ios-sublabel" for="qr-effect">EFFETTO</label>
+            <select id="qr-effect" class="ios-dropdown-select">
+              <option value="fade">FADE</option><option value="zoom">ZOOM</option><option value="glitch">GLITCH</option>
+              <option value="slide">SLIDE</option><option value="random">RANDOM</option>
+            </select>
+          </div>
+          <button type="button" class="huge-action-btn" id="qr-trigger">MOSTRA / NASCONDI (Q)</button>
+          <div class="ios-row-item-col"><span id="qr-status" class="ios-sublabel" role="status"></span></div>
+        </div>
+
+        <div class="ios-card-group">
+          <div class="ios-group-header"><span class="ios-group-title">IMMAGINE PERSONALIZZATA</span></div>
+          <div class="ios-row-item"><label for="toggle-img-enable" class="ios-row-title">MOSTRA IMMAGINE</label>
+            <label class="toggle-switch"><input id="toggle-img-enable" type="checkbox" aria-label="Mostra immagine"><span class="toggle-slider"></span></label>
+          </div>
+          <div id="media-img-fields" class="ios-row-item-col">
+            <label class="ios-sublabel" for="input-img-file">CARICA FILE LOCALE</label>
+            <input id="input-img-file" class="form-input ios-input" type="file" accept="image/*">
+            <label class="ios-sublabel" for="input-img-url">OPPURE URL (RICHIEDE INTERNET)</label>
+            <input id="input-img-url" class="form-input ios-input" type="url" placeholder="https://...">
           </div>
         </div>
 
@@ -509,14 +544,15 @@
       </button>
 
       <div class="settings-footer ios-footer">
-        <strong>Emanuele BDC</strong> — <a href="https://emanuelebdc.com/ideas/" target="_blank" rel="noopener">Ideas Hub</a> · <a href="https://github.com/emaf205/audio-visual-react" target="_blank" rel="noopener">GitHub</a>
+        <strong>Emanuele BDC</strong> · <a href="LICENSE" target="_blank" rel="noopener">Private / non-commercial use</a> · <a href="https://github.com/emanuelebdc/audio-visual-react/archive/refs/heads/main.zip" target="_blank" rel="noopener">ZIP</a> — <a href="https://emanuelebdc.com/ideas/" target="_blank" rel="noopener">Ideas Hub</a> · <a href="https://github.com/emanuelebdc/audio-visual-react" target="_blank" rel="noopener">GitHub</a>
       </div>
 
     </div>
   </div>
 
-  <script src="qrcode.min.js?v=560"></script>
-  <script src="visuals.js?v=560"></script>
-  <script src="app.js?v=560"></script>
+  <script src="qrcode.min.js?v=570"></script>
+  <script src="visuals.js?v=570"></script>
+  <script src="qr-overlay.js?v=570"></script>
+  <script src="app.js?v=570"></script>
 </body>
 </html>

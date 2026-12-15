@@ -7,12 +7,12 @@
 > **"Pure geometric architecture in motion. Zero clutter. Instant audio reactivity."**  
 > A high-performance, client-side Web Audio & 2D/3D Canvas engine engineered for live streamers, podcast broadcasts, keynote stages, and generative visual sets. Features 7 bespoke geometric engines, Minimal & Turbo motion profiles, 7 atmospheric palettes (including Swiss Paper White light mode), draggable title & QR stations, digital LED marquee ticker, mobile 1-tap animation switching, and instant offline PWA capability.
 
-[![Live Web App](https://img.shields.io/badge/Live_App-emanuelebdc.com%2Fideas%2Faudio--visual--react-dfff00?style=for-the-badge&logo=googlechrome&logoColor=000000)](https://emanuelebdc.com/ideas/audio-visual-react/)
+[![Live Web App](https://img.shields.io/badge/Live_App-Cloudflare_Pages-dfff00?style=for-the-badge&logo=googlechrome&logoColor=000000)](https://audio-visual-react.pages.dev/)
 [![Ideas Hub](https://img.shields.io/badge/Ideas_Hub-emanuelebdc.com%2Fideas-black?style=for-the-badge&logo=safari&logoColor=white)](https://emanuelebdc.com/ideas/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-emanuelebdc%2Faudio--visual--react-black?style=for-the-badge&logo=github&logoColor=white)](https://github.com/emanuelebdc/audio-visual-react)
-[![Version 5.6.0](https://img.shields.io/badge/Version-5.6.0-black?style=for-the-badge)](VERSION.txt)
-[![License: MIT](https://img.shields.io/badge/License-MIT-black?style=for-the-badge)](LICENSE)
-[![60 FPS Canvas](https://img.shields.io/badge/Performance-60_FPS-00f0ff?style=for-the-badge&logo=webgl&logoColor=000000)](https://emanuelebdc.com/ideas/audio-visual-react/)
+[![Version 5.7.0](https://img.shields.io/badge/Version-5.7.0-black?style=for-the-badge)](VERSION.txt)
+[![License: Private Non-Commercial](https://img.shields.io/badge/License-Private%20Non--Commercial-black?style=for-the-badge)](LICENSE)
+[![60 FPS Canvas](https://img.shields.io/badge/Performance-60_FPS-00f0ff?style=for-the-badge&logo=webgl&logoColor=000000)](https://audio-visual-react.pages.dev/)
 
 ---
 
@@ -24,7 +24,7 @@ Most audio visualizers and live streaming overlays on the web suffer from two fa
 
 When broadcasting a podcast, delivering a keynote, or performing live, you need **architectural authority**. You need graphics that feel like high-end Swiss kinetic poster design: crisp geometric wireframes, mathematically precise rotations, high-contrast typography, and tactile control stations that you can freely reposition across the frame.
 
-I built **AUDIO VISUAL REACT** in Milan to establish a new gold standard for browser-native broadcast visuals. It runs at a locked **60 FPS** on pure Canvas 2D without Three.js or heavy 3D engine bloat, listens dynamically to your microphone via the Web Audio API, and stores your entire layout, avatar, and QR codes locally with zero server dependencies.
+I built **AUDIO VISUAL REACT** in Milan to establish a new gold standard for browser-native broadcast visuals. It runs at a target **60 FPS** on pure Canvas 2D without Three.js or heavy 3D engine bloat, listens dynamically to your microphone via the Web Audio API, and stores your entire layout, avatar, and QR codes locally with zero server dependencies.
 
 ---
 
@@ -92,11 +92,13 @@ Every channel is built on pure geometric mathematics, calculating 3D perspective
   - Live architectural digital clock (`HH:MM:SS` with toggleable seconds and calendar date/UTC offset).
   - Dynamically adopts the active visualizer atmosphere colors (`--clock-accent`, `--clock-glow`, `--clock-primary`).
   - Draggable separately or dockable in unified mode.
-- **Station 3: Scalable QR & Dual Media Hub**:
-  - Independent toggles for **QR Code** and **Custom Image**: display QR only, Image only, **both simultaneously** (side-by-side / stacked responsive chassis), or neither.
-  - Instant client-side QR Code generation with custom target link (`emanuelebdc.com` default).
-  - Optional action CTA badge (*SCAN TO CONNECT*) and secondary URL text label.
-  - Quick S / M / L size cycling by clicking the corner resize badge.
+- **Station 3: Independent QR & Custom Image**:
+  - Image-only QR with a four-module white quiet zone; no CTA, URL label or decorative frame.
+  - S / M / L / XL / XXL / XXXL, relative to the shorter viewport side, with a minimum readable module size.
+  - OFF, ALWAYS, AUTO (every 30 seconds; 8 seconds visible) and MANUAL (Q).
+  - Fade, Zoom, Glitch, Slide or Random transition; static QR while visible; respects reduced motion.
+  - Drag the QR anywhere; settings saved locally where storage is available.
+  - The custom image has its own independent toggle and local upload; the main QR & Media switch enables the station.
 - **Station 4: Digital LED Marquee Ticker ("Farmacia" Style)**:
   - Customizable scrolling LED digital ticker floating across the screen above animations.
   - Color palettes: **Pharmacy Green** `✚`, **Theme Reactive** `⚡`, **Amber LED** `●`, **Cyber Cyan** `◈`.
@@ -194,11 +196,20 @@ audio-visual-react/
 - **Pure Vanilla Web Standards**: Zero React, zero Vue, zero Three.js bloat. Pure ES6+ modern modules.
 - **Web Audio API Real-Time Graph**: Fast Fourier Transform (`fftSize: 512`, `smoothingTimeConstant: 0.8`) with RMS volume calculation and split frequency energy bins (Bass, Mid, High).
 - **Storage Resilience**: All client configuration writes use `safeStorageSet` to prevent unhandled `QuotaExceededError` or data corruption crashes.
-- **WCAG AA Compliance**: Full keyboard focus trap on settings drawer, `:focus-visible` high-contrast focus rings, and semantic ARIA labeling on all icon controls.
+- **Accessibility Features**: Full keyboard focus trap on settings drawer, `:focus-visible` high-contrast focus rings, and semantic ARIA labeling on all icon controls.
 
 ---
 
 ## ✦ Quickstart & Offline Execution
+
+**[Download the ZIP](https://github.com/emanuelebdc/audio-visual-react/archive/refs/heads/main.zip)** · [Live app](https://audio-visual-react.pages.dev/)
+
+1. Extract the entire ZIP into a folder.
+2. Open `index.html` in a recent browser. The visualizer, built-in images and QR generation do not require internet, an account, npm or an API.
+3. For reliable microphone permissions, local storage and service-worker/PWA support, use the included launcher with Python 3: run `python3 START-LOCAL.py` (Windows: `py -3 START-LOCAL.py`). It opens a loopback-only local web server and your browser. Internet is not needed. Keep the terminal open while using the app; Ctrl+C stops it.
+4. Allow the microphone when prompted. Direct-file microphone support varies by browser; use localhost if unavailable. External image URLs and QR destinations still need network access if they refer to online resources.
+
+Alternative developer startup:
 
 ```bash
 # Clone the repository
@@ -218,4 +229,4 @@ Open [http://localhost:8080](http://localhost:8080) in Chrome, Safari, or Edge. 
 Designed and engineered by **[Emanuele BDC](https://emaf205.com)** in Milan.  
 Published on the **[EmaF205 Ideas Hub](https://emanuelebdc.com/ideas/)**.
 
-Distributed under the **MIT License**. Free for personal broadcasts, commercial live streams, and creative performances.
+Original application code and assets are provided under the [Private Non-Commercial License](LICENSE), for private non-commercial use only. Public broadcasts, commercial use, redistribution and republication require prior written permission, except where applicable law or an existing valid license grants rights. The bundled QRCode.js library remains under its separate [MIT license](THIRD-PARTY-NOTICES.md).

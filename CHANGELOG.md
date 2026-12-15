@@ -1,3 +1,11 @@
+## 5.7.0 — 2026-12-15
+
+- Independent image-only QR overlay, six responsive sizes, 30-second auto cadence / 8-second hold, manual Q, five transition choices.
+- Four-module quiet zone; no decorative frame or text. Independent custom image controls.
+- Private non-commercial application license; separate MIT notice for QRCode.js.
+- Local ZIP execution, loopback Python launcher, safe local-storage access and versioned offline cache.
+- Cloudflare Pages Git integration.
+
 # Changelog
 
 All notable changes to **Audio Visual React** will be documented in this file.
