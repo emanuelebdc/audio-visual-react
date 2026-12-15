@@ -2504,3 +2504,32 @@ body.studio-clean .resize-handle,body.studio-clean .unified-drag-handle{display:
 body.studio-clean #qr-overlay,body.studio-clean .media-card,body.studio-clean .text-banner,body.studio-clean .clock-widget{cursor:none}
 @media(max-width:600px){.ios-panel{border-radius:0;max-width:100vw;padding:16px 18px max(24px,env(safe-area-inset-bottom));height:100dvh}.studio-scene-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.ios-panel,.settings-drawer,#menu-fab{transition:none!important}}
+
+/* 6.0 — iPhone-first studio setup. No external fonts or UI libraries. */
+#avr-splash{position:fixed;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;gap:18px;background:#050505;color:#fff;text-align:center;transition:opacity .2s ease}
+#avr-splash strong{font:800 clamp(28px,6vw,48px)/.95 var(--font-display);letter-spacing:-.06em}#avr-splash.splash-done{opacity:0;pointer-events:none}#avr-splash[hidden]{display:none}
+body.avr-setup{display:grid;grid-template-columns:minmax(0,1fr) min(440px,42vw);height:100dvh;background:#080809;overflow:hidden}
+#stage-shell{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0;min-width:0;background:#050505;overflow:hidden}
+#studio-stage{position:relative;overflow:hidden;flex-shrink:0;background:#050505}
+#preview-label{display:flex;justify-content:space-between;width:100%;padding:7px 14px;color:#aaa;font:600 10px/14px var(--font-display);letter-spacing:.08em}
+body.avr-setup #settings-drawer{position:relative;inset:auto;display:block;visibility:visible;opacity:1;pointer-events:auto;min-width:0;min-height:0;background:#111214}
+body.avr-setup .settings-backdrop{display:none}
+body.avr-setup .ios-panel{height:100%;max-width:none;width:100%;border:0;border-left:1px solid #333;border-radius:0;padding:20px 20px 0;box-shadow:none;background:#111214!important;gap:10px;overflow:auto;overscroll-behavior:contain;backdrop-filter:none}
+body.avr-setup #menu-fab,body.avr-setup #status-toast{display:none!important}
+body.avr-setup #studio-stage{border:1px solid #333}
+body.avr-running{display:block;background:#000;height:100dvh}
+body.avr-running #stage-shell{width:100%;height:100dvh}
+body.avr-running #preview-label{display:none}
+body.avr-running #settings-drawer{display:none!important}
+body.avr-running #hud .resize-handle,body.avr-running #hud .unified-drag-handle{display:none!important}
+.setup-bottom{position:sticky;bottom:0;background:#111214;border-top:1px solid #38393c;padding:12px 0 max(12px,env(safe-area-inset-bottom));margin-top:auto;z-index:9;flex-shrink:0}
+.setup-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.setup-actions button{width:100%;min-height:48px}
+.setup-hint{font:400 11px/1.3 var(--font-display);color:#aaa;text-align:center;margin-top:8px}
+.setup-stack{display:flex;flex-direction:column;gap:10px}.setup-stack[hidden]{display:none!important}
+.setup-advanced{border-top:1px solid #38393c;padding-top:12px;color:#eee;font-size:14px}.setup-advanced summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.setup-advanced[open]>*:not(summary){margin-bottom:10px}
+.custom-colors{display:grid;gap:8px}.custom-colors label{display:flex;justify-content:space-between;align-items:center;min-height:44px}.custom-colors input{width:56px;height:44px}
+.ios-panel .studio-tab{font-size:11px;min-height:52px}.ios-panel .studio-mode-grid button{font-size:12px}.ios-panel .ios-sublabel{font-size:13px}.ios-panel input,.ios-panel textarea,.ios-panel select{font-size:16px!important;user-select:text;-webkit-user-select:text}
+.ios-panel button:disabled{opacity:.42;cursor:not-allowed}
+.text-subtitle{font-size:.62em;font-weight:400;line-height:1.3;opacity:.85}
+@media(max-width:700px){body.avr-setup{grid-template-columns:1fr;grid-template-rows:minmax(120px,29dvh) minmax(0,1fr)}body.avr-setup .ios-panel{padding:10px 16px 0;border:0;border-top:1px solid #333}.ios-panel #settings-title{font-size:25px}.ios-panel .settings-tag{font-size:9px}.ios-panel .settings-header{padding:0}.studio-tabs{position:sticky;top:0;z-index:8;background:#1e1f21}.setup-bottom{padding-bottom:max(12px,env(safe-area-inset-bottom))}#preview-label{padding:6px 12px}.ios-panel .studio-scene{min-height:68px}}
+@media(prefers-reduced-motion:reduce){#avr-splash{transition:none!important}}

@@ -10,7 +10,7 @@
 [![Live Web App](https://img.shields.io/badge/Live_App-Cloudflare_Pages-dfff00?style=for-the-badge&logo=googlechrome&logoColor=000000)](https://audio-visual-react.pages.dev/)
 [![Ideas Hub](https://img.shields.io/badge/Ideas_Hub-emanuelebdc.com%2Fideas-black?style=for-the-badge&logo=safari&logoColor=white)](https://emanuelebdc.com/ideas/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-emanuelebdc%2Faudio--visual--react-black?style=for-the-badge&logo=github&logoColor=white)](https://github.com/emanuelebdc/audio-visual-react)
-[![Version 5.8.0](https://img.shields.io/badge/Version-5.8.0-black?style=for-the-badge)](VERSION.txt)
+[![Version 6.0.0](https://img.shields.io/badge/Version-6.0.0-black?style=for-the-badge)](VERSION.txt)
 [![License: Private Non-Commercial](https://img.shields.io/badge/License-Private%20Non--Commercial-black?style=for-the-badge)](LICENSE)
 [![60 FPS Canvas](https://img.shields.io/badge/Performance-60_FPS-00f0ff?style=for-the-badge&logo=webgl&logoColor=000000)](https://audio-visual-react.pages.dev/)
 
@@ -83,6 +83,9 @@ Every channel is built on pure geometric mathematics, calculating 3D perspective
 ---
 
 - **CH 08 // SILVER WAVE**: layered procedural perspective waves, tuned for low-distraction screen backgrounds.
+
+## ✦ Creator Studio 6.0
+Start with the short splash, configure the live preview, choose 16:9 / 9:16 / 1:1 / fit, then select **Avvia studio**. Escape or double tap returns to setup. The preview targets 30 FPS to reduce work before recording. Presets and JSON contain scalar settings, not uploaded images. The optional clip export records the canvas only, without audio or overlays, when the browser supports MediaRecorder and canvas capture. Use OBS or another screen recorder for the complete stage.
 
 ## ✦ Silver Studio — Creator Workflow
 

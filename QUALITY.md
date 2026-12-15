@@ -1,3 +1,7 @@
+# Verification — Audio Visual React 6.0 release candidate
+Design targets: mobile-first, 44px touch targets, progressive disclosure, keyboard recovery, reduced motion, explicit microphone permission, local-only runtime. Preview frame work throttled to ~30 fps; no new dependencies.
+Manual browser, mobile Safari, physical QR scan, actual microphone, clip export, offline ZIP and performance acceptance remain required before certification.
+
 # Verification — Audio Visual React 5.8.0
 
 ## Completed

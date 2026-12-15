@@ -1,4 +1,4 @@
-AUDIO VISUAL REACT 5.8.0
+AUDIO VISUAL REACT 6.0.0
 PRIVATE / NON-COMMERCIAL USE ONLY
 1. Extract all files from the ZIP.
 2. Open index.html in Chrome, Edge, Firefox or Safari.
@@ -7,3 +7,5 @@ PRIVATE / NON-COMMERCIAL USE ONLY
 No internet, API, npm or account is required for built-in visuals and QR generation. Online URLs need internet to open. Direct-file microphone access depends on browser permissions. See LICENSE and THIRD-PARTY-NOTICES.md.
 
 5. Choose Visual / Audio / Overlay / Playback / Studio from the gear menu. Clean Screen (H) hides controls, not overlays. Esc or double-click/tap restores controls. Record with OBS or a screen recorder; no internal recording.
+
+Choose format and visual in Setup, then Avvia studio. Escape or double tap returns to Setup. JSON presets exclude image files. Optional clip export captures the silent canvas only; support varies by browser.

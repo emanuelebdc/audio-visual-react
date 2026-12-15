@@ -16,21 +16,25 @@
     let size = valid(read('broadcast_qr_size'), Object.keys(SIZES), 'xl');
     let effect = valid(read('broadcast_qr_effect'), [...EFFECTS, 'random'], 'fade');
     let enabled = false, renderedLink = '', visible = false, ready = false, moduleCount = 0;
+    let period=[15,30,60,120].includes(+read('avr_qr_period'))?+read('avr_qr_period')*1000:PERIOD;
+    let duration=[5,8,10].includes(+read('avr_qr_hold'))?+read('avr_qr_hold')*1000:HOLD;
+    let position=valid(read('avr_qr_position'),['tl','tr','bl','br','custom'],'br');
+    const bounds=()=>{const r=overlay.parentElement?.getBoundingClientRect();return {width:r?.width||innerWidth,height:r?.height||innerHeight,left:r?.left||0,top:r?.top||0};};
     let interval = null, hold = null, exit = null, animation = null, activeEffect = 'fade';
     const setStatus = s => { if (status) status.textContent = s; };
     function fit() {
-      const viewport = Math.min(innerWidth, innerHeight);
+      const {width,height}=bounds();const viewport=Math.min(width,height);
       const ideal = Math.max((moduleCount + 8) * 2, Math.round(viewport * SIZES[size] / 100));
       const cap = Math.max(1, viewport - 24);
       const pixels = Math.min(cap, ideal);
       overlay.style.width = pixels + 'px';
       const x = read('broadcast_qr_x'), y = read('broadcast_qr_y');
-      if (x !== null && y !== null && x !== '' && y !== '' && Number.isFinite(+x) && Number.isFinite(+y)) {
-        overlay.style.left = Math.max(12, Math.min(innerWidth - pixels - 12, +x * Math.max(0, innerWidth - pixels))) + 'px';
-        overlay.style.top = Math.max(12, Math.min(innerHeight - pixels - 12, +y * Math.max(0, innerHeight - pixels))) + 'px';
+      if (position==='custom' && x !== null && y !== null && x !== '' && y !== '' && Number.isFinite(+x) && Number.isFinite(+y)) {
+        overlay.style.left = Math.max(12, Math.min(width - pixels - 12, +x * Math.max(0, width - pixels))) + 'px';
+        overlay.style.top = Math.max(12, Math.min(height - pixels - 12, +y * Math.max(0, height - pixels))) + 'px';
         overlay.style.right = 'auto'; overlay.style.bottom = 'auto';
       } else {
-        overlay.style.left = ''; overlay.style.top = ''; overlay.style.right = ''; overlay.style.bottom = '';
+        overlay.style.left = position.endsWith('l')?'12px':'auto'; overlay.style.top = position.startsWith('t')?'12px':'auto'; overlay.style.right=position.endsWith('l')?'auto':'12px';overlay.style.bottom=position.startsWith('t')?'auto':'12px';
       }
     }
     function draw(raw) {
@@ -83,14 +87,14 @@
         overlay.hidden=false; overlay.setAttribute('aria-hidden','false'); overlay.style.pointerEvents='auto';
         visible=true; fit(); animate(true);
       }
-      if(timed) hold=setTimeout(()=>hide(),HOLD);
+      if(timed) hold=setTimeout(()=>hide(),duration);
     }
     function stop() { clearInterval(interval); interval=null; clearTimeout(hold); hold=null; }
     function restart() {
       stop(); hide(true);
       if(!enabled || mode==='off' || !ready) return;
       if(mode==='always') show();
-      if(mode==='auto') { show(true); interval=setInterval(()=>show(true),PERIOD); }
+      if(mode==='auto') { show(true); interval=setInterval(()=>show(true),period); }
     }
     function configure(on, raw) {
       const before=enabled, wasReady=ready;
@@ -106,6 +110,8 @@
       if(ready) setStatus('QR pronto · '+mode.toUpperCase());
     }
     function setSize(v) { size=valid(v,Object.keys(SIZES),'xl'); save('broadcast_qr_size',size); if(ready) fit(); }
+    function setTiming(p,d){period=[15,30,60,120].includes(+p)?+p*1000:PERIOD;duration=[5,8,10].includes(+d)?+d*1000:HOLD;save('avr_qr_period',String(period/1000));save('avr_qr_hold',String(duration/1000));restart();}
+    function setPosition(p){position=valid(p,['tl','tr','bl','br','custom'],'br');save('avr_qr_position',position);if(ready)fit();}
     function setEffect(v) { effect=valid(v,[...EFFECTS,'random'],'fade'); save('broadcast_qr_effect',effect); }
     function trigger() {
       if(!enabled || mode==='off' || !ready) return;
@@ -126,19 +132,20 @@
     overlay.addEventListener('pointermove',e=>{
       if(!drag || drag.id!==e.pointerId) return;
       const w=overlay.offsetWidth;
-      const x=Math.max(12,Math.min(innerWidth-w-12,e.clientX-drag.x));
-      const y=Math.max(12,Math.min(innerHeight-w-12,e.clientY-drag.y));
+      const b=bounds();const x=Math.max(12,Math.min(b.width-w-12,e.clientX-b.left-drag.x));
+      const y=Math.max(12,Math.min(b.height-w-12,e.clientY-b.top-drag.y));
       overlay.style.left=x+'px'; overlay.style.top=y+'px'; overlay.style.right='auto';overlay.style.bottom='auto';
     });
     function endDrag(e) {
       if(!drag || drag.id!==e.pointerId) return;
       const r=overlay.getBoundingClientRect(), w=overlay.offsetWidth;
-      save('broadcast_qr_x',String(r.left/Math.max(1,innerWidth-w)));
-      save('broadcast_qr_y',String(r.top/Math.max(1,innerHeight-w))); drag=null;
+      const b=bounds();position='custom';save('avr_qr_position','custom');
+      save('broadcast_qr_x',String((r.left-b.left)/Math.max(1,b.width-w)));
+      save('broadcast_qr_y',String((r.top-b.top)/Math.max(1,b.height-w))); drag=null;
     }
     overlay.addEventListener('pointerup',endDrag); overlay.addEventListener('pointercancel',endDrag);
     root.addEventListener('resize',()=>{if(ready)fit();});
-    return {configure,setMode,setSize,setEffect,trigger,reset,get mode(){return mode;},get size(){return size;},get effect(){return effect;},get visible(){return visible;}};
+    return {configure,setMode,setSize,setEffect,setTiming,setPosition,fit,trigger,reset,get mode(){return mode;},get size(){return size;},get effect(){return effect;},get visible(){return visible;}};
   }
   root.AVRQr={create,normalizeLink,SIZES,PERIOD,HOLD};
 })(window);

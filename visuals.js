@@ -168,6 +168,7 @@ class VisualEngine {
     ];
 
     this.themes.push({id:'silver-mono',category:'dark',name:'SILVER MONO',primary:'#F5F5F5',secondary:'#C0C0C0',accent:'#707070',glow:'rgba(255,255,255,0.12)',bgTop:'#101114',bgBottom:'#020203'});
+    this.themes.push({id:'custom',category:'dark',name:'CUSTOM',primary:'#f5f5f5',secondary:'#c0c0c0',accent:'#c0c0c0',glow:'rgba(255,255,255,.1)',bgTop:'#101114',bgBottom:'#101114'});
     // 7 Pure 3D Geometric Engines (Selected for Maximum Kinetic Impact & Swiss Rigor)
     this.scenes = [
       { id: 'geodesic',    name: 'CH 01 // 3D GEODESIC SPECTRUM' },
@@ -247,8 +248,9 @@ class VisualEngine {
   }
 
   resize() {
-    this.width = window.innerWidth;
-    this.height = window.innerHeight;
+    const rect=this.canvas.parentElement?.getBoundingClientRect();
+    this.width=Math.max(1,Math.round(rect?.width||window.innerWidth));
+    this.height=Math.max(1,Math.round(rect?.height||window.innerHeight));
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.canvas.width = Math.floor(this.width * this.dpr);
     this.canvas.height = Math.floor(this.height * this.dpr);
