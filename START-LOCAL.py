@@ -6,7 +6,7 @@ from pathlib import Path
 import webbrowser
 root = Path(__file__).resolve().parent
 handler = partial(SimpleHTTPRequestHandler, directory=str(root))
-with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+with ThreadingHTTPServer(("127.0.0.1", 8765), handler) as server:
     url = f"http://127.0.0.1:{server.server_port}/"
     print(f"Audio Visual React: {url}\nKeep this window open. Ctrl+C to stop.")
     webbrowser.open(url)

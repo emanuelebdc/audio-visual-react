@@ -270,6 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.safeStorageGet = safeStorageGet;
   function safeStorageRemove(key) { try { localStorage.removeItem(key); } catch (_) {} }
 
+  let qrController = null;
   // --- 0. ACTIVE OVERLAYS COUNTER & MASTER ACTIONS ---
   function updateOverlaysCountBadge() {
     if (!activeOverlaysCount) return;
@@ -453,7 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const qrSizeSelect = document.getElementById('qr-size');
   const qrEffectSelect = document.getElementById('qr-effect');
   const qrTrigger = document.getElementById('qr-trigger');
-  const qrController = window.AVRQr.create({
+  qrController = window.AVRQr.create({
     overlay: document.getElementById('qr-overlay'),
     canvas: document.getElementById('qr-image'),
     status: document.getElementById('qr-status'),
@@ -474,8 +475,9 @@ document.addEventListener('DOMContentLoaded', () => {
   qrEffectSelect.addEventListener('change', () => qrController.setEffect(qrEffectSelect.value));
   function triggerQr() {
     if (qrController.mode === 'off') qrController.setMode('manual');
-    if (!isMediaVisible) setMediaVisible(true);
-    qrController.trigger(); syncQrControls(); updateOverlaysCountBadge();
+    if (!isMediaVisible) { setMediaVisible(true); if (!qrController.visible) qrController.trigger(); }
+    else qrController.trigger();
+    syncQrControls(); updateOverlaysCountBadge();
   }
   qrTrigger.addEventListener('click', triggerQr);
 
@@ -501,7 +503,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderMediaContent() {
-    qrController.configure(isMediaVisible, (inputQrLink ? inputQrLink.value.trim() : '') || DEFAULT_QR_URL);
+    qrController.configure(isMediaVisible, inputQrLink ? inputQrLink.value.trim() : DEFAULT_QR_URL);
     if (!mediaCard) return;
     mediaCard.classList.toggle('hidden', !(isMediaVisible && isImgEnabled));
     mediaCard.classList.remove('dual-media');
@@ -582,7 +584,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (toggleMediaCard) toggleMediaCard.checked = isMediaVisible;
     if (groupMediaBody) groupMediaBody.style.display = isMediaVisible ? 'flex' : 'none';
     renderMediaContent();
-    updateOverlaysCountBadge();
     updateOverlaysCountBadge();
   }
   window.setMediaVisible = setMediaVisible;

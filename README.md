@@ -94,7 +94,7 @@ Every channel is built on pure geometric mathematics, calculating 3D perspective
   - Draggable separately or dockable in unified mode.
 - **Station 3: Independent QR & Custom Image**:
   - Image-only QR with a four-module white quiet zone; no CTA, URL label or decorative frame.
-  - S / M / L / XL / XXL / XXXL, relative to the shorter viewport side, with a minimum readable module size.
+  - S / M / L / XL / XXL / XXXL, relative to the shorter viewport side, with a minimum module size: on small screens or with long URLs, smaller presets can coincide.
   - OFF, ALWAYS, AUTO (every 30 seconds; 8 seconds visible) and MANUAL (Q).
   - Fade, Zoom, Glitch, Slide or Random transition; static QR while visible; respects reduced motion.
   - Drag the QR anywhere; settings saved locally where storage is available.
@@ -206,7 +206,7 @@ audio-visual-react/
 
 1. Extract the entire ZIP into a folder.
 2. Open `index.html` in a recent browser. The visualizer, built-in images and QR generation do not require internet, an account, npm or an API.
-3. For reliable microphone permissions, local storage and service-worker/PWA support, use the included launcher with Python 3: run `python3 START-LOCAL.py` (Windows: `py -3 START-LOCAL.py`). It opens a loopback-only local web server and your browser. Internet is not needed. Keep the terminal open while using the app; Ctrl+C stops it.
+3. For reliable microphone permissions, local storage and service-worker/PWA support, use the included launcher with Python 3: run `python3 START-LOCAL.py` (Windows: `py -3 START-LOCAL.py`). It opens a loopback-only local web server at http://127.0.0.1:8765 and your browser. The fixed local address preserves browser preferences between runs; if the port is occupied, close the previous launcher. Internet is not needed. Keep the terminal open while using the app; Ctrl+C stops it.
 4. Allow the microphone when prompted. Direct-file microphone support varies by browser; use localhost if unavailable. External image URLs and QR destinations still need network access if they refer to online resources.
 
 Alternative developer startup:

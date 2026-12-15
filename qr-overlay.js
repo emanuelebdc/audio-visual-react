@@ -20,9 +20,9 @@
     const setStatus = s => { if (status) status.textContent = s; };
     function fit() {
       const viewport = Math.min(innerWidth, innerHeight);
-      const ideal = Math.max(100, (moduleCount + 8) * 2, Math.round(viewport * SIZES[size] / 100));
+      const ideal = Math.max((moduleCount + 8) * 2, Math.round(viewport * SIZES[size] / 100));
       const cap = Math.max(1, viewport - 24);
-      const pixels = Math.min(cap, Math.max(moduleCount + 8, Math.floor(Math.min(ideal, cap) / (moduleCount + 8)) * (moduleCount + 8)));
+      const pixels = Math.min(cap, ideal);
       overlay.style.width = pixels + 'px';
       const x = read('broadcast_qr_x'), y = read('broadcast_qr_y');
       if (x !== null && y !== null && x !== '' && y !== '' && Number.isFinite(+x) && Number.isFinite(+y)) {
