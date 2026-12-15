@@ -24,7 +24,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=600">
+  <link rel="stylesheet" href="style.css?v=601">
 </head>
 <body class="avr-setup avr-boot">
   <div id="avr-splash" role="status" aria-label="Avvio Audio Visual React"><img src="assets/icon-192.png" width="72" height="72" alt=""><strong>AUDIO<br>VISUAL REACT</strong></div>
@@ -187,7 +187,7 @@
       </div>
 
       <nav class="studio-tabs" aria-label="Sezioni impostazioni"><button type="button" class="studio-tab active" data-studio-tab="visual" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l3-7 4 14 4-14 3 7h3"/></svg><span>Visual</span></button><button type="button" class="studio-tab" data-studio-tab="audio" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg><span>Audio</span></button><button type="button" class="studio-tab" data-studio-tab="overlay" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>Overlay</span></button><button type="button" class="studio-tab" data-studio-tab="playback" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg><span>Playback</span></button><button type="button" class="studio-tab" data-studio-tab="studio" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg><span>Studio</span></button></nav>
-      <!-- Master Action Bar: Load Demo vs Reset Schermo -->
+      <div class="settings-sections">      <!-- Master Action Bar: Load Demo vs Reset Schermo -->
       <div class="ios-master-actions" data-studio-section="studio" hidden>
         <button type="button" id="btn-load-demo" class="ios-master-btn btn-demo" title="Attiva la demo completa con tutti gli elementi HUD">
           <span class="btn-icon">⚡</span>
@@ -199,7 +199,7 @@
         </button>
       </div>
 
-      <div class="settings-sections">
+
 
         <!-- 1. OVERLAY SULLO SCHERMO (COSA MOSTRARE) -->
         <div class="ios-card-group" data-studio-section="overlay" hidden>
@@ -566,25 +566,24 @@
           </div>
         </div>
 
-      </div>
-
       <section class="ios-card-group" data-studio-section="studio" hidden><div class="ios-group-header"><span class="ios-group-title">PRESET</span></div><label class="ios-sublabel" for="preset-name">Nome</label><input id="preset-name" class="form-input ios-input" maxlength="40" placeholder="Il mio studio"><button id="preset-save" type="button" class="huge-action-btn">Salva preset</button><label class="ios-sublabel" for="preset-list">Preset salvati</label><select id="preset-list" class="ios-dropdown-select"></select><div class="setup-actions"><button id="preset-load" type="button" class="huge-action-btn">Carica</button><button id="preset-delete" type="button" class="huge-action-btn">Elimina</button></div><div class="setup-actions"><button id="config-export" type="button" class="huge-action-btn">Esporta JSON</button><button id="config-import" type="button" class="huge-action-btn">Importa JSON</button><input id="config-file" type="file" accept=".json,application/json" hidden></div><p class="studio-note">Le immagini personali non sono incluse nel JSON.</p><span id="preset-status" class="studio-note" role="status"></span></section>
       <!-- Reset Button -->
       <button type="button" id="btn-quick-reset" class="huge-reset-btn" data-studio-section="studio" hidden>
         <span>↺ RESET IMPOSTAZIONI PREDEFINITE</span>
       </button>
 
-      <div class="settings-footer ios-footer">
+      <div class="settings-footer ios-footer" data-studio-section="studio" hidden>
         <strong>Emanuele BDC</strong> · <a href="LICENSE" target="_blank" rel="noopener">Private / non-commercial use</a> · <a href="https://github.com/emanuelebdc/audio-visual-react/archive/refs/heads/main.zip" target="_blank" rel="noopener">ZIP</a> — <a href="https://emanuelebdc.com/ideas/" target="_blank" rel="noopener">Ideas Hub</a> · <a href="https://github.com/emanuelebdc/audio-visual-react" target="_blank" rel="noopener">GitHub</a>
       </div>
 
-      <div class="setup-bottom"><p id="setup-status" role="status" class="studio-note"></p><div class="setup-actions"><button id="resume-session" type="button" class="huge-action-btn">Ultima sessione</button><button id="start-studio" type="button" class="huge-action-btn studio-primary">Avvia studio →</button></div><p class="setup-hint">ESC / doppio tap per tornare al setup</p></div>
+      </div>
+      <div class="setup-bottom"><p id="setup-status" role="status" class="studio-note"></p><div class="setup-actions"><button id="resume-session" type="button" class="huge-action-btn">Riprendi ultima</button><button id="start-studio" type="button" class="huge-action-btn studio-primary">Avvia studio →</button></div><p class="setup-hint">ESC / doppio tap per tornare al setup</p></div>
     </div>
   </main>
 
-  <script src="qrcode.min.js?v=600"></script>
-  <script src="visuals.js?v=600"></script>
-  <script src="qr-overlay.js?v=600"></script>
-  <script src="app.js?v=600"></script>
+  <script src="qrcode.min.js?v=601"></script>
+  <script src="visuals.js?v=601"></script>
+  <script src="qr-overlay.js?v=601"></script>
+  <script src="app.js?v=601"></script>
 </body>
 </html>

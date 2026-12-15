@@ -316,6 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
   customTheme();byId('apply-custom-colors').addEventListener('click',()=>{colorKeys.forEach(k=>safeStorageSet('avr_color_'+k,byId('custom-'+k).value));customTheme();engine.themeIndex=13;applyTheme(engine.theme);});
   byId('studio-random').addEventListener('click',()=>{engine.setScene(Math.floor(Math.random()*engine.scenes.length));stopAutoRotation();updateSceneUI(engine.currentSceneInfo,false);});
   function showStudioTab(name) {
+    const scroller=document.querySelector('.settings-sections');if(scroller)scroller.scrollTop=0;
     studioTabs.forEach(b=>{const on=b.dataset.studioTab===name;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
     studioSections.forEach(el=>{el.hidden=el.dataset.studioSection!==name;});
   }
@@ -337,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
   modeButtons.forEach(b=>b.addEventListener('click',()=>setStudioMode(b.dataset.studioMode,false)));
   syncMode();
   async function startStudio(){
-    if(appRunning)return;
+    if(appRunning||clipRecorder?.state==='recording')return;
     const qrOn=qrController.mode!=='off'&&isMediaVisible;
     if(qrOn&&!window.AVRQr.normalizeLink(inputQrLink.value.trim())){showStudioTab('overlay');byId('setup-status').textContent='Inserisci un link QR valido.';inputQrLink.focus();return;}
     if(studioMode==='reactive'&&!isMicActive){
@@ -976,7 +977,7 @@ document.addEventListener('DOMContentLoaded', () => {
     isMarqueeVisible = !!visible;
     if (updateStorage) safeStorageSet('broadcast_show_marquee', isMarqueeVisible.toString());
     if (toggleMarquee) toggleMarquee.checked = isMarqueeVisible;
-    updateMarqueeUI();
+    updateMarqueeUI();syncProgressive();
     updateOverlaysCountBadge();
     if (updateStorage) showToast(visible ? 'TESTO SCORREVOLE: ON' : 'TESTO SCORREVOLE: OFF');
   }
@@ -1103,8 +1104,9 @@ document.addEventListener('DOMContentLoaded', () => {
       startY = clientY;
 
       const rect = element.getBoundingClientRect();
-      initialLeft = rect.left;
-      initialTop = rect.top;
+      const stageRect=stage.getBoundingClientRect();
+      initialLeft = rect.left-stageRect.left;
+      initialTop = rect.top-stageRect.top;
 
       element.style.left = `${initialLeft}px`;
       element.style.top = `${initialTop}px`;
@@ -1128,8 +1130,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const dy = clientY - startY;
 
       const rect = element.getBoundingClientRect();
-      const maxLeft = window.innerWidth - rect.width - 10;
-      const maxTop = window.innerHeight - rect.height - 10;
+      const stageRect=stage.getBoundingClientRect();
+      const maxLeft = stageRect.width - rect.width - 10;
+      const maxTop = stageRect.height - rect.height - 10;
 
       const newLeft = Math.max(10, Math.min(maxLeft, initialLeft + dx));
       const newTop = Math.max(10, Math.min(maxTop, initialTop + dy));
@@ -1144,8 +1147,9 @@ document.addEventListener('DOMContentLoaded', () => {
       element.classList.remove('is-dragging');
 
       const rect = element.getBoundingClientRect();
-      safeStorageSet(`${storageKey}_left`, rect.left);
-      safeStorageSet(`${storageKey}_top`, rect.top);
+      const stageRect=stage.getBoundingClientRect();
+      safeStorageSet(`${storageKey}_left`, rect.left-stageRect.left);
+      safeStorageSet(`${storageKey}_top`, rect.top-stageRect.top);
 
       window.removeEventListener('mousemove', onPointerMove);
       window.removeEventListener('mouseup', onPointerUp);
@@ -1911,17 +1915,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if(!canRecord)return;
     try{const stream=canvas.captureStream(30),chunks=[];const mime=['video/webm;codecs=vp8','video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));clipRecorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:4000000}:{});let timer;
       clipRecorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-      clipRecorder.onstop=()=>{clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());const type=clipRecorder.mimeType||'video/webm';if(chunks.length)downloadBlob(new Blob(chunks,{type}),'avr-clip.'+(type.includes('mp4')?'mp4':'webm'));clipBtn.textContent='Esporta video';clipStatus.textContent='Clip terminata.';clipRecorder=null;};
+      clipRecorder.onstop=()=>{clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());const type=clipRecorder.mimeType||'video/webm';if(chunks.length)downloadBlob(new Blob(chunks,{type}),'avr-clip.'+(type.includes('mp4')?'mp4':'webm'));clipBtn.textContent='Esporta video';byId('start-studio').disabled=false;clipStatus.textContent='Clip terminata.';clipRecorder=null;};
       clipRecorder.onerror=()=>{clipStatus.textContent='Registrazione non riuscita.';if(clipRecorder?.state==='recording')clipRecorder.stop();};
-      clipRecorder.start(1000);clipBtn.textContent='Interrompi e salva';const seconds=+byId('clip-duration').value;clipStatus.textContent='Registrazione '+seconds+' s · solo visual';timer=setTimeout(()=>{if(clipRecorder?.state==='recording')clipRecorder.stop();},seconds*1000);
+      clipRecorder.start(1000);clipBtn.textContent='Interrompi e salva';byId('start-studio').disabled=true;const seconds=+byId('clip-duration').value;clipStatus.textContent='Registrazione '+seconds+' s · solo visual';timer=setTimeout(()=>{if(clipRecorder?.state==='recording')clipRecorder.stop();},seconds*1000);
     }catch(_){clipStatus.textContent='Esportazione non disponibile. Usa uno screen recorder.';}
   });
   syncProgressive();applyCardPositions();
-  if(!safeStorageGet('broadcast_show_media')){qrController.setMode('off');syncQrControls();syncProgressive();}
+  if(!isMediaVisible&&!isImgEnabled){qrController.setMode('off');syncQrControls();syncProgressive();}
   isDrawerOpen=true;fitStage();
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   setTimeout(()=>{document.body.classList.remove('avr-boot');splash.setAttribute('aria-hidden','true');splash.classList.add('splash-done');setTimeout(()=>{splash.hidden=true;},reduced?0:200);},reduced?0:550);
-  if(safeStorageGet('avr_launch_restored')==='true'){safeStorageRemove('avr_launch_restored');byId('setup-status').textContent='Sessione ripristinata. Avvia quando sei pronto.';}
+  if(safeStorageGet('avr_launch_restored')==='true'){safeStorageRemove('avr_launch_restored');if(studioMode==='reactive'){byId('setup-status').textContent='Sessione ripristinata. Tocca Avvia per attivare il microfono.';}else setTimeout(()=>startStudio(),650);}
   byId('resume-session').disabled=!safeStorageGet('avr_last_session');
 
   // --- 13. MAIN LOOP ---

@@ -121,7 +121,7 @@
     function reset() {
       save('broadcast_qr_x',''); save('broadcast_qr_y','');
       overlay.style.left=''; overlay.style.top=''; overlay.style.right=''; overlay.style.bottom='';
-      setSize('xl'); setEffect('fade'); setMode('auto');
+      setPosition('br');setTiming(30,8);setSize('xl'); setEffect('fade'); setMode('auto');
     }
     let drag=null;
     overlay.addEventListener('pointerdown', e=>{
