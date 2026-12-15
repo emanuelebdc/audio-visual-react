@@ -1,3 +1,7 @@
+# Verification — Visual Catalog 7.0 candidate
+- Static: pinned nine upstream HTML effects, no remote script/link/fetch/iframe/microphone dependencies found; embedded script syntax parsing, static WebP previews, cache manifest and unique IDs checked.
+- Browser, actual GPU performance, shader compilation, physical screen capture, offline unzip, full localization and real QR scanning: NOT_RUN. External effect failure falls back to static preview. No claim of browser certification.
+
 # Verification — Audio Visual React 6.0 release candidate
 Design targets: desktop screencast first, iPhone-inspired responsive controls, 44px touch targets, progressive disclosure, keyboard recovery, reduced motion, explicit microphone permission, local-only runtime. Preview frame work throttled to ~30 fps, preview DPR capped at 1; runtime FPS and real device performance not benchmarked; no new dependencies.
 Completed simulated DOM/canvas smoke checks: startup, default visual, all five settings tabs, preview frame, launch, Escape recovery, 9:16 stage geometry. Static JavaScript parse, required unique IDs and cache/version checks passed.

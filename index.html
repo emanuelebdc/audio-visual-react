@@ -24,13 +24,18 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=602">
+  <link rel="stylesheet" href="style.css?v=700">
 </head>
-<body class="avr-setup avr-boot">
+<body class="avr-setup avr-boot avr-gallery">
   <div id="avr-splash" role="status" aria-label="Avvio Audio Visual React"><img src="assets/icon-192.png" width="72" height="72" alt=""><strong>AUDIO<br>VISUAL REACT</strong></div>
+  <main id="catalog-home" aria-labelledby="catalog-heading">
+    <header class="catalog-header"><a class="catalog-brand" href="#" aria-label="Audio Visual React">AV<span>R.</span></a><nav class="catalog-nav"><button id="catalog-my" type="button" data-i18n="saved">I miei preset</button><button id="catalog-resume" type="button" data-i18n="resume">Ultima sessione</button><select id="catalog-language" aria-label="Language"><option value="it">IT</option><option value="en">EN</option><option value="es">ES</option></select></nav></header>
+    <div class="catalog-main"><div class="catalog-title"><div><h1 id="catalog-heading" data-i18n="heading">Scegli il tuo visual.</h1><p data-i18n="intro">Uno sfondo per ogni screencast.</p></div><div class="catalog-filters"><select id="catalog-filter" aria-label="Collections"></select><label class="catalog-eco"><input id="catalog-eco" type="checkbox" checked><span data-i18n="eco">Eco</span></label></div></div><div id="catalog-grid" class="catalog-grid"></div><p id="catalog-status" role="status"></p></div>
+    <footer class="catalog-bottom"><div id="catalog-selected" aria-live="polite"></div><div class="catalog-actions"><button type="button" id="catalog-customize" data-i18n="customize">Personalizza</button><button type="button" id="catalog-play" data-i18n="play">Avvia</button></div><a href="https://github.com/emanuelebdc/audio-visual-react/archive/refs/heads/v7-visual-catalog.zip" data-i18n="download">ZIP offline</a></footer>
+  </main>
   <div id="stage-shell"><div id="studio-stage">
   <!-- Fullscreen 3D Canvas -->
-  <canvas id="visual-canvas"></canvas>
+  <canvas id="visual-canvas"></canvas><div id="external-visual" hidden aria-hidden="true"></div>
 
   <!-- Interactive HUD -->
   <div id="hud">
@@ -181,7 +186,7 @@
       <div class="settings-header ios-header">
         <div class="settings-header-title">
           <span class="settings-tag">AUDIO VISUAL REACT</span>
-          <h2 id="settings-title">Configura.</h2><p class="screencast-intro">Il tuo sfondo per screencast.</p>
+          <button type="button" id="catalog-back" data-i18n="back">← Preset</button><h2 id="settings-title">Configura.</h2><p class="screencast-intro">Il tuo sfondo per screencast.</p>
         </div>
         <button id="settings-close-btn" class="settings-close-btn ios-close-btn" title="Avvia studio" aria-label="Avvia studio">→</button>
       </div>
@@ -281,6 +286,7 @@
           </div>
         </div>
 
+        <div class="ios-card-group external-settings" data-studio-section="visual"><div class="ios-group-header"><span id="external-name" class="ios-group-title"></span></div><label for="external-format" data-i18n="format">Formato</label><select class="ios-dropdown-select" id="external-format"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option><option value="full">Fullscreen</option></select><div class="studio-slider"><label for="external-speed" data-i18n="speed">Velocità</label><output id="external-speed-value">50%</output><input id="external-speed" type="range" min="0" max="100" value="50"></div><p id="external-status" role="status" class="studio-note"></p></div>
         <!-- 2. SCENA 3D GEOMETRICA -->
         <div class="ios-card-group" data-studio-section="visual">
           <div class="ios-group-header">
@@ -581,9 +587,9 @@
     </div>
   </main>
 
-  <script src="qrcode.min.js?v=602"></script>
-  <script src="visuals.js?v=602"></script>
-  <script src="qr-overlay.js?v=602"></script>
-  <script src="app.js?v=602"></script>
+  <script src="qrcode.min.js?v=700"></script>
+  <script src="visuals.js?v=700"></script>
+  <script src="qr-overlay.js?v=700"></script>
+  <script src="catalog.js?v=700"></script><script src="app.js?v=700"></script>
 </body>
 </html>

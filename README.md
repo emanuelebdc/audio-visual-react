@@ -1,3 +1,14 @@
+# Audio Visual React — Visual Catalog 7.0
+
+Desktop screencast-first, offline web app. **Choose a visual → Play or Customize.**
+
+12 curated presets: nine self-contained Radiant effects and three native visuals, including audio-reactive Voice. Only one active renderer. Static upstream previews for Radiant; stylized icons for native presets. Eco targets 24 FPS for external visuals and approximately 30 FPS for native playback; actual performance depends on hardware. Catalog navigation in IT/EN/ES; advanced legacy controls retain Italian/English labels. QR and existing overlays remain available in Customize. External visual capture requires a screen recorder; native canvas-only clip export remains browser-dependent. ZIP works from local files, subject to browser restrictions; localhost recommended for mic/PWA. No account or remote API.
+
+## Licenses
+Original AVR application code is private non-commercial under [LICENSE](LICENSE). Vendored Radiant sources and previews remain MIT under [vendor/radiant/LICENSE](vendor/radiant/LICENSE), with upstream attribution in [UPSTREAM.md](vendor/radiant/UPSTREAM.md). QRCode.js remains separately MIT licensed. Third-party rights are not restricted by AVR's license.
+
+## Previous version documentation
+
 # AUDIO VISUAL REACT — 3D Geometric Audio-Reactive Studio Visualizer & Stage Backdrop
 
 <p align="center">

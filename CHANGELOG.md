@@ -1,3 +1,8 @@
+## 7.0.0 — 2026-12-15
+- Preset-first gallery with 12 curated visuals, nine vendored Radiant effects and three native visuals.
+- Static thumbnails, isolated external renderer, ECO frame target, IT/EN/ES gallery, Play/Customize.
+- Existing advanced studio preserved, shader-specific speed and format controls; external clips via screen recorder.
+
 ## 6.0.0 — 2026-12-15
 - Desktop screencast-first, iPhone-inspired Splash → Setup → Studio with live preview, format presets and clean playback.
 - Progressive overlay settings, custom colors, QR timing/position, subtitles, presets and JSON import/export.
