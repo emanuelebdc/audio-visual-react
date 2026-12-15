@@ -5,12 +5,12 @@
 </p>
 
 > **"Pure geometric architecture in motion. Zero clutter. Instant audio reactivity."**  
-> A high-performance, client-side Web Audio & 2D/3D Canvas engine engineered for live streamers, podcast broadcasts, keynote stages, and generative visual sets. Features 7 bespoke geometric engines, Minimal & Turbo motion profiles, 7 atmospheric palettes (including Swiss Paper White light mode), draggable title & QR stations, digital LED marquee ticker, mobile 1-tap animation switching, and instant offline PWA capability.
+> A high-performance, client-side Web Audio & 2D/3D Canvas engine engineered for live streamers, podcast broadcasts, keynote stages, and generative visual sets. Features 8 procedural scenes, Minimal & Turbo motion profiles, 13 atmospheric palettes (including Swiss Paper White light mode), draggable title & QR stations, digital LED marquee ticker, mobile 1-tap animation switching, and instant offline PWA capability.
 
 [![Live Web App](https://img.shields.io/badge/Live_App-Cloudflare_Pages-dfff00?style=for-the-badge&logo=googlechrome&logoColor=000000)](https://audio-visual-react.pages.dev/)
 [![Ideas Hub](https://img.shields.io/badge/Ideas_Hub-emanuelebdc.com%2Fideas-black?style=for-the-badge&logo=safari&logoColor=white)](https://emanuelebdc.com/ideas/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-emanuelebdc%2Faudio--visual--react-black?style=for-the-badge&logo=github&logoColor=white)](https://github.com/emanuelebdc/audio-visual-react)
-[![Version 5.7.0](https://img.shields.io/badge/Version-5.7.0-black?style=for-the-badge)](VERSION.txt)
+[![Version 5.8.0](https://img.shields.io/badge/Version-5.8.0-black?style=for-the-badge)](VERSION.txt)
 [![License: Private Non-Commercial](https://img.shields.io/badge/License-Private%20Non--Commercial-black?style=for-the-badge)](LICENSE)
 [![60 FPS Canvas](https://img.shields.io/badge/Performance-60_FPS-00f0ff?style=for-the-badge&logo=webgl&logoColor=000000)](https://audio-visual-react.pages.dev/)
 
@@ -81,6 +81,17 @@ Every channel is built on pure geometric mathematics, calculating 3D perspective
   - **Atmospheric Cyber Atrium**: Undulating 3D perspective floor and ceiling vector meshes receding into infinite distance with vertical data conduit beams.
 
 ---
+
+## ✦ Silver Studio — Creator Workflow
+
+Open settings with the single gear button. Five tabs: Visual, Audio, Overlay, Playback, Studio.
+
+- **Background**: calm autonomous visuals for screen capture, no microphone.
+- **Audio Reactive**: explicit microphone permission, live response and sensitivity.
+- **Ambient**: autonomous rhythmic animation, no microphone.
+- Eight scene selectors (including Silver Wave) and thirteen palettes; intensity, speed and optional timed rotation.
+- **Clean Screen (H)** hides controls without removing selected overlays. Escape, H or double-click/tap on the canvas restores controls. Capture using OBS or another screen recorder; this application does not record or export video itself.
+- Local personal/non-commercial use only. Public or commercial usage requires permission under the application license.
 
 ## ✦ Studio Stations & Broadcast Controls
 

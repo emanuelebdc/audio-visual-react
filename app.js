@@ -271,6 +271,41 @@ document.addEventListener('DOMContentLoaded', () => {
   function safeStorageRemove(key) { try { localStorage.removeItem(key); } catch (_) {} }
 
   let qrController = null;
+  const studioTabs = [...document.querySelectorAll('[data-studio-tab]')];
+  const studioSections = [...document.querySelectorAll('[data-studio-section]')];
+  let studioMode = ['background','reactive','ambient'].includes(safeStorageGet('avr_mode')) ? safeStorageGet('avr_mode') : 'background';
+  const storedNumber = (key, fallback, min, max) => {const raw=safeStorageGet(key);const n=Number(raw);return raw!==null&&raw!==''&&Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback;};
+  let intensity=storedNumber('avr_intensity',50,0,100)/100;
+  let speed=storedNumber('avr_speed',50,0,100)/100;
+  let sensitivity=storedNumber('avr_sensitivity',100,0,200)/100;
+  let rotationSeconds=storedNumber('avr_rotation',20,10,120);
+  let cleanScreen=false;
+  function showStudioTab(name) {
+    studioTabs.forEach(b=>{const on=b.dataset.studioTab===name;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+    studioSections.forEach(el=>{el.hidden=el.dataset.studioSection!==name;});
+  }
+  studioTabs.forEach(b=>b.addEventListener('click',()=>showStudioTab(b.dataset.studioTab)));
+  showStudioTab('visual');
+  function bindStudioSlider(id,initial,suffix,onChange) {
+    const input=document.getElementById(id), output=document.getElementById(id+'-value');
+    const sync=()=>{output.value=input.value+suffix;output.textContent=input.value+suffix;};
+    input.value=initial;sync();input.addEventListener('input',()=>{sync();onChange(Number(input.value));});
+  }
+  bindStudioSlider('studio-intensity',intensity*100,'%',n=>{intensity=n/100;safeStorageSet('avr_intensity',n);});
+  bindStudioSlider('studio-speed',speed*100,'%',n=>{speed=n/100;safeStorageSet('avr_speed',n);});
+  bindStudioSlider('studio-sensitivity',sensitivity*100,'%',n=>{sensitivity=n/100;safeStorageSet('avr_sensitivity',n);});
+  bindStudioSlider('studio-interval',rotationSeconds,' s',n=>{rotationSeconds=n;safeStorageSet('avr_rotation',n);if(isAutoRotating)startAutoRotation();});
+  const modeButtons=[...document.querySelectorAll('[data-studio-mode]')];
+  function syncMode(){modeButtons.forEach(b=>{const on=b.dataset.studioMode===studioMode;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});}
+  function stopMic(){if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;}analyser=null;isMicActive=false;updateMicUI(false);}
+  function setStudioMode(mode,requestMic=false){studioMode=mode;safeStorageSet('avr_mode',mode);syncMode();if(mode!=='reactive')stopMic();else if(requestMic&&!isMicActive)initAudio();}
+  modeButtons.forEach(b=>b.addEventListener('click',()=>setStudioMode(b.dataset.studioMode,true)));
+  syncMode();
+  function setClean(on){cleanScreen=!!on;document.body.classList.toggle('studio-clean',cleanScreen);if(cleanScreen){closeDrawer();if(document.activeElement?.blur)document.activeElement.blur();}else{resetIdle();}}
+  document.getElementById('studio-clean').addEventListener('click',()=>setClean(true));
+  canvas.addEventListener('dblclick',()=>{if(cleanScreen)setClean(false);});
+  let lastCanvasTap=0;
+  canvas.addEventListener('touchend',()=>{const t=performance.now();if(cleanScreen&&t-lastCanvasTap<350)setClean(false);lastCanvasTap=t;},{passive:true});
   // --- 0. ACTIVE OVERLAYS COUNTER & MASTER ACTIONS ---
   function updateOverlaysCountBadge() {
     if (!activeOverlaysCount) return;
@@ -327,6 +362,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- 1. TOAST NOTIFICATION ---
   function showToast(text, durationMs = 2000) {
+    if (cleanScreen) return;
     if (statusToast && statusToastText) {
       statusToastText.textContent = text;
       statusToast.classList.add('visible');
@@ -1081,6 +1117,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (selectSceneDropdown) {
       selectSceneDropdown.value = engine.currentScene.toString();
+      safeStorageSet('avr_scene',engine.currentScene);
     }
 
     if (pillChBadge) {
@@ -1173,7 +1210,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const sc = engine.nextScene();
         updateSceneUI(sc, true);
       }
-    }, 20000);
+    }, rotationSeconds * 1000);
+    safeStorageSet('avr_autorotate','true');
 
     if (sceneModeIndicator) {
       sceneModeIndicator.className = 'scene-mode-pill rotating';
@@ -1185,6 +1223,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function stopAutoRotation() {
     clearInterval(autoRotateTimer);
     isAutoRotating = false;
+    safeStorageSet('avr_autorotate','false');
     if (sceneModeIndicator) {
       sceneModeIndicator.className = 'scene-mode-pill fixed';
       sceneModeIndicator.textContent = 'LOCKED';
@@ -1382,7 +1421,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function resetIdle() {
     document.body.classList.remove('is-idle');
     if (idleTimer) clearTimeout(idleTimer);
-    if (!isDrawerOpen && isAutohideEnabled) {
+    if (!isDrawerOpen && isAutohideEnabled && !cleanScreen) {
       idleTimer = setTimeout(() => {
         document.body.classList.add('is-idle');
       }, 3000);
@@ -1401,6 +1440,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.remove('is-idle');
     if (idleTimer) clearTimeout(idleTimer);
     settingsDrawer.classList.remove('hidden');
+    settingsDrawer.removeAttribute('inert');
     if (menuFab) menuFab.setAttribute('aria-expanded', 'true');
     if (drawerFocusTimeout) clearTimeout(drawerFocusTimeout);
     if (settingsCloseBtn) {
@@ -1417,6 +1457,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     isDrawerOpen = false;
     settingsDrawer.classList.add('hidden');
+    settingsDrawer.setAttribute('inert','');
     if (menuFab) menuFab.setAttribute('aria-expanded', 'false');
     resetIdle();
     const targetToFocus = (lastFocusedElement && lastFocusedElement !== document.body) ? lastFocusedElement : menuFab;
@@ -1482,7 +1523,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- 10. MICROPHONE & AUDIO ---
+  let micPending=false;
   async function initAudio() {
+    if(micPending||isMicActive)return;
+    micPending=true;
     try {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!audioCtx) audioCtx = new AudioContextClass();
@@ -1493,6 +1537,7 @@ document.addEventListener('DOMContentLoaded', () => {
           audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
         });
 
+        if(studioMode!=='reactive'){micStream.getTracks().forEach(t=>t.stop());micStream=null;return false;}
         const source = audioCtx.createMediaStreamSource(micStream);
         analyser = audioCtx.createAnalyser();
         analyser.fftSize = 512;
@@ -1509,10 +1554,10 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (_) {
       isMicActive = false;
       updateMicUI(false);
-      if (micPrompt) micPrompt.classList.remove('hidden');
+      if (micPrompt) micPrompt.classList.add('hidden');
       showToast('MIC UNAVAILABLE · USE LOCALHOST / HTTPS AND ALLOW ACCESS');
       return false;
-    }
+    } finally {micPending=false;}
   }
 
   function updateMicUI(active) {
@@ -1523,30 +1568,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function toggleMic() {
-    if (!micStream) {
-      initAudio();
-      return;
-    }
-    const audioTracks = micStream.getAudioTracks();
-    if (audioTracks.length > 0) {
-      audioTracks[0].enabled = !audioTracks[0].enabled;
-      isMicActive = audioTracks[0].enabled;
-      updateMicUI(isMicActive);
-      showToast(isMicActive ? 'MIC: ACTIVE' : 'MIC: MUTED');
-    }
+    if(isMicActive){stopMic();showToast('MICROPHONE OFF');}
+    else setStudioMode('reactive',true);
   }
 
   if (btnToggleMic) btnToggleMic.addEventListener('click', toggleMic);
-  if (micPrompt) micPrompt.addEventListener('click', (e) => { e.stopPropagation(); initAudio(); });
-  window.addEventListener('click', () => { if (!isMicActive && !audioCtx) initAudio(); }, { once: true });
+  if (micPrompt) micPrompt.addEventListener('click', (e) => { e.stopPropagation(); setStudioMode('reactive',true); });
+  updateMicUI(false);
 
   // PWA Installation Handlers
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    if (pwaInstallBanner && safeStorageGet('broadcast_pwa_dismissed') !== 'true') {
-      pwaInstallBanner.classList.remove('hidden');
-    }
+    // Installation is available in Studio, never as an unsolicited overlay.
   });
 
   async function triggerPwaInstall() {
@@ -1578,9 +1612,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function sampleAudio() {
-    if (!analyser || !isMicActive) {
+    if (studioMode!=='reactive' || !analyser || !isMicActive) {
       const t = performance.now() * 0.001;
-      const synthVol = 0.08 + Math.sin(t * 1.6) * 0.04;
+      const synthVol = studioMode==='ambient' ? 0.15+Math.sin(t*0.9)*0.08 : 0.035+Math.sin(t*0.55)*0.015;
+      audioData.rawFreq=null;audioData.rawWave=null;
       audioData.volume = synthVol;
       audioData.bass = synthVol * 1.3;
       audioData.mid = synthVol * 0.8;
@@ -1605,21 +1640,22 @@ document.addEventListener('DOMContentLoaded', () => {
       sumSquares += norm * norm;
     }
     const rms = Math.sqrt(sumSquares / timeData.length);
-    audioData.volume = Math.min(1.0, rms * 4.2);
+    audioData.volume = Math.min(1.0, rms * 4.2 * sensitivity);
 
     let bassSum = 0; for (let i = 0; i < 8; i++) bassSum += freqData[i];
     let midSum = 0; for (let i = 8; i < 32; i++) midSum += freqData[i];
     let highSum = 0; for (let i = 32; i < 90; i++) highSum += freqData[i];
 
-    audioData.bass = Math.min(1.0, (bassSum / (8 * 255)) * 2.4);
-    audioData.mid = Math.min(1.0, (midSum / (24 * 255)) * 2.2);
-    audioData.high = Math.min(1.0, (highSum / (58 * 255)) * 2.5);
+    audioData.bass = Math.min(1.0, (bassSum / (8 * 255)) * 2.4 * sensitivity);
+    audioData.mid = Math.min(1.0, (midSum / (24 * 255)) * 2.2 * sensitivity);
+    audioData.high = Math.min(1.0, (highSum / (58 * 255)) * 2.5 * sensitivity);
     audioData.isSpeaking = audioData.volume > 0.06;
   }
 
   // --- 11. KEYBOARD SHORTCUTS ---
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if(cleanScreen){e.preventDefault();setClean(false);return;}
       if (isDrawerOpen) {
         e.preventDefault();
         closeDrawer();
@@ -1648,7 +1684,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const sc = engine.prevScene();
       updateSceneUI(sc);
-    } else if (['1', '2', '3', '4', '5', '6', '7'].includes(e.key)) {
+    } else if (['1', '2', '3', '4', '5', '6', '7', '8'].includes(e.key)) {
       const idx = parseInt(e.key, 10) - 1;
       const sc = engine.setScene(idx);
       stopAutoRotation();
@@ -1675,8 +1711,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showToast('EXIT FULLSCREEN');
       }
     } else if (upperKey === 'H') {
-      const isHidden = hudContainer.classList.toggle('hud-hidden');
-      showToast(isHidden ? 'ZERO-HUD (PRESS H)' : 'HUD VISIBLE');
+      setClean(!cleanScreen);
     } else if (upperKey === 'M') {
       toggleMic();
     }
@@ -1737,7 +1772,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (savedMotionStyle) {
     setMotionStyle(savedMotionStyle);
   } else {
-    setMotionStyle('turbo');
+    setMotionStyle('minimal');
   }
 
   setMediaSize(currentMediaSize, false);
@@ -1754,14 +1789,18 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnQuickReset) {
     btnQuickReset.addEventListener('click', () => {
       resetToCleanSlate();
-      setMotionStyle('turbo');
-      startAutoRotation();
-      showToast('↺ IMPOSTAZIONI RIPRISTINATE');
+      setMotionStyle('minimal');
+      setStudioMode('background');
+      stopAutoRotation();
+      engine.setScene(7);engine.themeIndex=12;applyTheme(engine.theme);updateSceneUI(engine.currentSceneInfo,false);
+      for(const [id,value] of [['studio-intensity',50],['studio-speed',50],['studio-sensitivity',100],['studio-interval',20]]){const el=document.getElementById(id);el.value=value;el.dispatchEvent(new Event('input'));}
+      showToast('IMPOSTAZIONI RIPRISTINATE');
     });
   }
 
   // Initial atmosphere and scene
-  engine.randomize();
+  const scene=storedNumber('avr_scene',7,0,engine.scenes.length-1);
+  engine.setScene(Math.floor(scene));engine.themeIndex=12;
   const savedThemeIdx = safeStorageGet('broadcast_theme_index');
   if (savedThemeIdx !== null && !isNaN(parseInt(savedThemeIdx, 10))) {
     const sIdx = parseInt(savedThemeIdx, 10);
@@ -1771,7 +1810,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   applyTheme(engine.theme);
   updateSceneUI(engine.currentSceneInfo, false);
-  startAutoRotation();
+  if(safeStorageGet('avr_autorotate')==='true')startAutoRotation();else stopAutoRotation();
+  statusToast?.classList.remove('visible');
 
   // --- 13. MAIN 60 FPS LOOP ---
   let lastTime = performance.now();
@@ -1780,7 +1820,10 @@ document.addEventListener('DOMContentLoaded', () => {
     lastTime = now;
 
     sampleAudio();
-    engine.render(audioData, dt);
+    const amount=intensity*2;
+    const frame={...audioData,volume:Math.min(1,audioData.volume*amount),bass:Math.min(1,audioData.bass*amount),mid:Math.min(1,audioData.mid*amount),high:Math.min(1,audioData.high*amount)};
+    engine.studioIntensity=intensity;engine.studioMode=studioMode;
+    engine.render(frame, dt*(0.2+1.6*speed));
     if (isSpectrogramVisible) updateSpectrogram();
 
     requestAnimationFrame(loop);

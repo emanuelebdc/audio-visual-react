@@ -12,19 +12,19 @@
   <meta property="og:url" content="https://audio-visual-react.pages.dev/">
   <meta property="og:site_name" content="Audio Visual React">
   <meta property="og:title" content="AUDIO VISUAL REACT — 3D Geometric Audio-Reactive Studio Visualizer">
-  <meta property="og:description" content="Fullscreen 3D geometric audio visualizer, live stream overlay & stage backdrop with 5 geometric engines, Minimal & Turbo modes, and offline PWA capability.">
+  <meta property="og:description" content="Fullscreen 3D geometric audio visualizer, live stream overlay & stage backdrop with 8 geometric engines, Minimal & Turbo modes, and offline PWA capability.">
   <meta property="og:image" content="https://audio-visual-react.pages.dev/assets/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AUDIO VISUAL REACT — 3D Geometric Audio-Reactive Studio Visualizer">
-  <meta name="twitter:description" content="Fullscreen 3D geometric audio visualizer, live stream overlay & stage backdrop with 7 geometric engines, Minimal & Turbo modes, and offline PWA capability.">
+  <meta name="twitter:description" content="Fullscreen 3D geometric audio visualizer, live stream overlay & stage backdrop with 8 geometric engines, Minimal & Turbo modes, and offline PWA capability.">
   <meta name="twitter:image" content="https://audio-visual-react.pages.dev/assets/og-cover.jpg">
 
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=570">
+  <link rel="stylesheet" href="style.css?v=580">
 </head>
 <body>
 
@@ -35,7 +35,7 @@
   <div id="hud">
 
     <!-- Mic Activation Pill -->
-    <div id="mic-prompt" class="mic-prompt">
+    <div id="mic-prompt" class="mic-prompt hidden">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
         <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
@@ -166,15 +166,13 @@
     <!-- Huge Menu FAB Button -->
     <button id="menu-fab" class="menu-fab" title="Open Studio Controls" aria-label="Open Studio Controls" aria-haspopup="dialog" aria-expanded="false">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
+        <circle cx="12" cy="12" r="3"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="7"/>
       </svg>
     </button>
   </div>
 
   <!-- Studio Settings Drawer (Huge, Immediate Buttons) -->
-  <div id="settings-drawer" class="settings-drawer hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <div id="settings-drawer" class="settings-drawer hidden" inert role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="settings-backdrop"></div>
     <div class="settings-panel ios-panel">
       
@@ -182,14 +180,15 @@
 
       <div class="settings-header ios-header">
         <div class="settings-header-title">
-          <span class="settings-tag">STUDIO CONTROLS</span>
-          <h2 id="settings-title">Settings</h2>
+          <span class="settings-tag">AUDIO VISUAL REACT</span>
+          <h2 id="settings-title">Studio</h2>
         </div>
-        <button id="settings-close-btn" class="settings-close-btn ios-close-btn" title="Close Panel" aria-label="Close Settings Panel">Done</button>
+        <button id="settings-close-btn" class="settings-close-btn ios-close-btn" title="Close Panel" aria-label="Chiudi impostazioni">×</button>
       </div>
 
+      <nav class="studio-tabs" aria-label="Sezioni impostazioni"><button type="button" class="studio-tab active" data-studio-tab="visual" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l3-7 4 14 4-14 3 7h3"/></svg><span>Visual</span></button><button type="button" class="studio-tab" data-studio-tab="audio" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg><span>Audio</span></button><button type="button" class="studio-tab" data-studio-tab="overlay" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>Overlay</span></button><button type="button" class="studio-tab" data-studio-tab="playback" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg><span>Playback</span></button><button type="button" class="studio-tab" data-studio-tab="studio" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg><span>Studio</span></button></nav>
       <!-- Master Action Bar: Load Demo vs Reset Schermo -->
-      <div class="ios-master-actions">
+      <div class="ios-master-actions" data-studio-section="studio" hidden>
         <button type="button" id="btn-load-demo" class="ios-master-btn btn-demo" title="Attiva la demo completa con tutti gli elementi HUD">
           <span class="btn-icon">⚡</span>
           <span class="btn-label">LOAD DEMO</span>
@@ -203,7 +202,7 @@
       <div class="settings-sections">
 
         <!-- 1. OVERLAY SULLO SCHERMO (COSA MOSTRARE) -->
-        <div class="ios-card-group">
+        <div class="ios-card-group" data-studio-section="overlay" hidden>
           <div class="ios-group-header">
             <span class="ios-group-title">COSA MOSTRARE SULLO SCHERMO</span>
             <span class="ios-group-badge" id="active-overlays-count">0 ATTIVI</span>
@@ -283,14 +282,22 @@
         </div>
 
         <!-- 2. SCENA 3D GEOMETRICA -->
-        <div class="ios-card-group">
+        <div class="ios-card-group" data-studio-section="visual">
           <div class="ios-group-header">
             <span class="ios-group-title">SCENA 3D GEOMETRICA</span>
             <span id="active-scene-name" class="scene-active-tag">01 GEODESIC</span>
           </div>
 
+          <div class="studio-mode-grid" aria-label="Modalità">
+            <button type="button" data-studio-mode="background" class="active" aria-pressed="true">Background</button>
+            <button type="button" data-studio-mode="reactive" aria-pressed="false">Audio reactive</button>
+            <button type="button" data-studio-mode="ambient" aria-pressed="false">Ambient</button>
+          </div>
+          <div class="studio-scene-grid"><button type="button" class="scene-select-btn studio-scene" data-scene="0" aria-label="Sphere"><svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="50" cy="30" r="19"/><ellipse cx="50" cy="30" rx="10" ry="19"/><ellipse cx="50" cy="30" rx="19" ry="8"/></svg><span>Sphere</span></button><button type="button" class="scene-select-btn studio-scene" data-scene="1" aria-label="Cube"><svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="m31 15 37 0 0 30H31zM39 7h37v30H39zM31 15l8-8M68 15l8-8M68 45l8-8M31 45l8-8"/></svg><span>Cube</span></button><button type="button" class="scene-select-btn studio-scene" data-scene="2" aria-label="Tunnel"><svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M8 5h84v50H8zM23 13h54v34H23zM36 21h28v18H36zM8 5l42 25 42-25M8 55l42-25 42 25"/></svg><span>Tunnel</span></button><button type="button" class="scene-select-btn studio-scene" data-scene="3" aria-label="Orbit"><svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="50" cy="30" r="12"/><circle cx="50" cy="30" r="23"/><path d="M50 2v15m0 26v15M22 30h15m26 0h15M30 10l10 10m20 20 10 10M70 10 60 20M40 40 30 50"/></svg><span>Orbit</span></button><button type="button" class="scene-select-btn studio-scene" data-scene="4" aria-label="Monolith"><svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M12 47V29h12v18m5 0V12h12v35m5 0V21h12v26m5 0V7h12v40m5 0V24h8v23"/></svg><span>Monolith</span></button><button type="button" class="scene-select-btn studio-scene" data-scene="5" aria-label="Crystal"><svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="m50 3 9 18 21-4-10 17 10 17-21-4-9 10-9-10-21 4 10-17-10-17 21 4zM50 3v54M20 17l60 34M80 17 20 51"/></svg><span>Crystal</span></button><button type="button" class="scene-select-btn studio-scene" data-scene="6" aria-label="Helix"><svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M15 5C90 14 90 44 15 55M85 5C10 14 10 44 85 55M32 13h36M23 23h54M23 37h54M32 47h36"/></svg><span>Helix</span></button><button type="button" class="scene-select-btn studio-scene" data-scene="7" aria-label="Wave"><svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M0 32Q15 7 33 32T67 32T100 32M0 39Q15 14 33 39T67 39T100 39M0 25Q15 0 33 25T67 25T100 25"/></svg><span>Wave</span></button></div>
+          <div class="studio-slider"><label for="studio-intensity">Intensità</label><output id="studio-intensity-value">50%</output><input id="studio-intensity" type="range" min="0" max="100" value="50"></div>
+          <div class="studio-slider"><label for="studio-speed">Velocità</label><output id="studio-speed-value">50%</output><input id="studio-speed" type="range" min="0" max="100" value="50"></div>
           <!-- Dropdown Scena 3D -->
-          <div class="ios-select-wrapper">
+          <div class="ios-select-wrapper studio-scene-select">
             <select id="select-scene-dropdown" class="ios-dropdown-select" aria-label="Seleziona Scena 3D">
               <option value="0">CH 01 // GEODESIC WIREFRAME</option>
               <option value="1">CH 02 // TESSERACT HYPERCUBE</option>
@@ -298,7 +305,7 @@
               <option value="3">CH 04 // SYNCHRO RAYS</option>
               <option value="4">CH 05 // MONOLITH FIELD</option>
               <option value="5">CH 06 // STELLATION DODECAHEDRON</option>
-              <option value="6">CH 07 // CYBER HELIX DNA</option>
+              <option value="6">CH 07 // CYBER HELIX DNA</option><option value="7">CH 08 // SILVER WAVE</option>
             </select>
             <span class="ios-select-chevron">▾</span>
           </div>
@@ -318,6 +325,10 @@
             </div>
           </div>
 
+        </div>
+        <div class="ios-card-group" data-studio-section="playback" hidden>
+          <div class="ios-group-header"><span class="ios-group-title">CAMBIO SCENA</span></div>
+          <div class="studio-slider"><label for="studio-interval">Intervallo</label><output id="studio-interval-value">20 s</output><input type="range" id="studio-interval" min="10" max="120" step="5" value="20"></div>
           <!-- Auto-Rotate -->
           <div style="margin-top: 8px;">
             <button type="button" id="btn-toggle-autorotate" class="huge-action-btn auto-rotate-btn">
@@ -328,7 +339,7 @@
         </div>
 
         <!-- 3. ATMOSFERA & TEMPLATE (12 Stili: Chiari & Scuri) -->
-        <div class="ios-card-group">
+        <div class="ios-card-group" data-studio-section="visual">
           <div class="ios-group-header">
             <span class="ios-group-title">ATMOSFERA & TEMPLATE</span>
             <span id="active-theme-name" class="scene-active-tag">SWISS</span>
@@ -351,7 +362,7 @@
                 <option value="8">09 EMERALD (Nero / Smeraldo)</option>
                 <option value="9">10 ELECTRIC INDIGO (Indaco / Violetto)</option>
                 <option value="10">11 SOLAR TITANIUM (Titanio / Oro)</option>
-                <option value="11">12 ACID OBSIDIAN (Ossidiana / Giallo Acido)</option>
+                <option value="11">12 ACID OBSIDIAN (Ossidiana / Giallo Acido)</option><option value="12">13 SILVER MONO (Nero / Argento)</option>
               </optgroup>
             </select>
             <span class="ios-select-chevron">▾</span>
@@ -359,7 +370,8 @@
 
           <!-- Swatch Rapidi Colorati -->
           <div class="palettes-grid" id="palettes-grid" style="margin-top: 10px;">
-            <button type="button" class="theme-chip-btn active" data-theme="0" title="Swiss Paper">
+            <button type="button" class="theme-chip-btn" data-theme="12" title="Silver Mono"><span class="theme-dot dot-mono"></span><span class="theme-label">MONO</span></button>
+            <button type="button" class="theme-chip-btn" data-theme="0" title="Swiss Paper">
               <span class="theme-dot dot-swiss"></span>
               <span class="theme-label">SWISS</span>
             </button>
@@ -411,7 +423,7 @@
         </div>
 
         <!-- 4. TESTI & DIMENSIONI OVERLAY -->
-        <div class="ios-card-group">
+        <div class="ios-card-group" data-studio-section="overlay" hidden>
           <div class="ios-group-header">
             <span class="ios-group-title">TESTI & DIMENSIONI OVERLAY</span>
           </div>
@@ -457,7 +469,7 @@
 
         </div>
 
-        <div class="ios-card-group">
+        <div class="ios-card-group" data-studio-section="overlay" hidden>
           <div class="ios-group-header"><span class="ios-group-title">QR CODE</span></div>
           <div class="ios-row-item-col">
             <label class="ios-sublabel" for="input-qr-link">LINK DESTINAZIONE</label>
@@ -488,7 +500,7 @@
           <div class="ios-row-item-col"><span id="qr-status" class="ios-sublabel" role="status"></span></div>
         </div>
 
-        <div class="ios-card-group">
+        <div class="ios-card-group" data-studio-section="overlay" hidden>
           <div class="ios-group-header"><span class="ios-group-title">IMMAGINE PERSONALIZZATA</span></div>
           <div class="ios-row-item"><label for="toggle-img-enable" class="ios-row-title">MOSTRA IMMAGINE</label>
             <label class="toggle-switch"><input id="toggle-img-enable" type="checkbox" aria-label="Mostra immagine"><span class="toggle-slider"></span></label>
@@ -502,7 +514,7 @@
         </div>
 
         <!-- 5. AUDIO & BROADCAST CONTROLS -->
-        <div class="ios-card-group">
+        <div class="ios-card-group" data-studio-section="audio" hidden>
           <div class="ios-group-header">
             <span class="ios-group-title">AUDIO & CONTROLLI STUDIO</span>
           </div>
@@ -510,9 +522,16 @@
           <!-- Huge Microphone Button -->
           <button type="button" id="btn-toggle-mic" class="huge-mic-btn">
             <span class="mic-dot">●</span>
-            <span id="mic-status-label">MICROPHONE: ACTIVE</span>
+            <span id="mic-status-label">MICROPHONE: OFF</span>
           </button>
 
+          <div class="studio-slider"><label for="studio-sensitivity">Sensibilità microfono</label><output id="studio-sensitivity-value">100%</output><input type="range" id="studio-sensitivity" min="0" max="200" value="100"></div>
+          <p class="studio-note">Il microfono viene attivato soltanto su richiesta. Nessun audio viene inviato o registrato dall’app.</p>
+        </div>
+        <div class="ios-card-group" data-studio-section="studio" hidden>
+          <div class="ios-group-header"><span class="ios-group-title">REGISTRAZIONE</span></div>
+          <button type="button" id="studio-clean" class="huge-action-btn studio-primary">CLEAN SCREEN</button>
+          <p class="studio-note">Nasconde solo i controlli, lasciando intatti i visual e gli overlay. Premi H, Esc o fai doppio tap per tornare. Registra con OBS o con il tuo screen recorder.</p>
           <!-- Fullscreen & Install App -->
           <div class="actions-grid" style="margin-top: 10px;">
             <button type="button" id="btn-quick-fullscreen" class="huge-action-btn">
@@ -539,7 +558,7 @@
       </div>
 
       <!-- Reset Button -->
-      <button type="button" id="btn-quick-reset" class="huge-reset-btn">
+      <button type="button" id="btn-quick-reset" class="huge-reset-btn" data-studio-section="studio" hidden>
         <span>↺ RESET IMPOSTAZIONI PREDEFINITE</span>
       </button>
 
@@ -550,9 +569,9 @@
     </div>
   </div>
 
-  <script src="qrcode.min.js?v=570"></script>
-  <script src="visuals.js?v=570"></script>
-  <script src="qr-overlay.js?v=570"></script>
-  <script src="app.js?v=570"></script>
+  <script src="qrcode.min.js?v=580"></script>
+  <script src="visuals.js?v=580"></script>
+  <script src="qr-overlay.js?v=580"></script>
+  <script src="app.js?v=580"></script>
 </body>
 </html>

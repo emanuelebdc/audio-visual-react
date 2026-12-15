@@ -2443,3 +2443,64 @@ body.theme-light .marquee-ticker.color-theme .marquee-text-chunk {
 #qr-mode,#qr-size,#qr-effect { width:100%; }
 #media-card.hidden { display:none !important; }
 @media (prefers-reduced-motion: reduce) { #qr-image { animation:none !important; transition:none !important; } }
+
+/* 5.8 — Silver Studio. Keep the scene visible; the control surface is neutral. */
+.settings-drawer [hidden]{display:none!important}
+.settings-drawer.hidden{visibility:hidden}
+.settings-drawer:not(.hidden){visibility:visible}
+.settings-backdrop{background:rgba(0,0,0,.24);backdrop-filter:none;-webkit-backdrop-filter:none}
+.ios-panel{--white-optic:#f5f5f5;--acid-lime:#fff;--neon-cyan:#fff;--ios-bg:#111214;--ios-card-bg:transparent;--ios-border:#38393c;background:rgba(17,18,20,.96)!important;color:#f5f5f5!important;max-width:min(440px,100vw);padding:24px 24px 28px;border:1px solid #38393c;border-radius:20px 0 0 20px;box-shadow:-16px 0 60px #0005;gap:14px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.ios-panel .ios-drag-handle{display:none}
+.ios-panel .settings-header{border:0;padding:0 0 6px}
+.ios-panel .settings-tag{font-size:10px;color:#b8b8ba!important;letter-spacing:.13em}
+.ios-panel #settings-title{font-size:32px;font-weight:800;letter-spacing:-.05em;color:white!important}
+.ios-panel .settings-close-btn{background:transparent!important;color:#fff!important;border:1px solid #494a4d!important;border-radius:50%!important;width:44px;height:44px;padding:0;font-size:26px;line-height:1}
+.studio-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;background:#1e1f21;border:1px solid #38393c;border-radius:12px;flex-shrink:0}
+.studio-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:54px;border:0;border-radius:8px;background:transparent;color:#aaa;font:600 10px var(--font-display);cursor:pointer}
+.studio-tab svg{width:20px;height:20px}
+.studio-tab.active{background:#eee;color:#111}
+.ios-panel .settings-sections{gap:0;flex:0 0 auto}
+.ios-panel .ios-card-group{background:transparent!important;border:0;border-bottom:1px solid #353638;border-radius:0;padding:16px 0;gap:12px}
+.ios-panel .ios-group-title,.ios-panel .ios-row-title{color:#f3f3f3!important;font-family:var(--font-display);letter-spacing:0;font-weight:650;font-size:13px}
+.ios-panel .ios-sublabel,.ios-panel .studio-note{color:#b4b4b7!important;font:400 12px/1.5 var(--font-display);letter-spacing:0}
+.ios-panel .ios-row-item{padding:9px 0;gap:10px}
+.ios-panel .ios-dropdown-select,.ios-panel .form-input{background:#202124!important;border:1px solid #444!important;border-radius:8px!important;color:white!important;font:500 14px var(--font-display);min-height:44px;max-width:100%}
+.ios-panel .ios-dropdown-select option,.ios-panel .ios-dropdown-select optgroup{background:#202124;color:#fff}
+.ios-panel .huge-action-btn,.ios-panel .huge-mic-btn,.ios-panel .huge-reset-btn,.ios-panel .ios-master-btn,.ios-panel .style-chip-btn{background:#222326!important;color:#eee!important;border:1px solid #454649!important;box-shadow:none!important;border-radius:9px!important;min-height:44px;font-size:12px!important;font-weight:650!important}
+.ios-panel .studio-primary,.ios-panel .style-chip-btn.active{background:#eee!important;color:#111!important;border-color:#eee!important}
+.ios-panel .toggle-switch input:checked + .toggle-slider{background:#eee!important;border-color:#eee!important}
+.ios-panel .toggle-switch input:checked + .toggle-slider:before{background:#111!important}
+.ios-panel .scene-active-tag,.ios-panel .ios-group-badge{background:transparent!important;border:0!important;color:#b7b7ba!important;font-size:10px}
+.ios-panel .studio-mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.studio-mode-grid button{min-height:44px;background:#222326;border:1px solid #454649;border-radius:8px;color:#ddd;font:600 11px var(--font-display);cursor:pointer}
+.studio-mode-grid button.active{background:#eee;color:#111;border-color:#eee}
+.studio-scene-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.ios-panel .studio-scene{background:linear-gradient(145deg,#292a2d,#0b0c0d)!important;border:1px solid #424346!important;box-shadow:none!important;color:#bbb!important;min-width:0;min-height:64px;border-radius:8px!important;padding:5px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.studio-scene svg{width:100%;height:auto;max-height:42px}
+.studio-scene span{font:500 10px var(--font-display)}
+.ios-panel .studio-scene.active{border-color:white!important;color:white!important;outline:1px solid white;outline-offset:-2px}
+.ios-panel .studio-scene-select{display:none}
+.studio-slider{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;color:#eee;font:500 13px var(--font-display)}
+.studio-slider output{color:#aaa;font-variant-numeric:tabular-nums}
+.studio-slider input{grid-column:1/-1;width:100%;accent-color:white;min-height:28px;cursor:pointer}
+.ios-panel .palettes-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.ios-panel .theme-chip-btn{background:#202124!important;border:1px solid #454649!important;box-shadow:none!important;color:#ddd!important;border-radius:8px!important;padding:7px 3px!important;min-width:0}
+.ios-panel .theme-chip-btn.active{border-color:white!important}
+.dot-mono{background:linear-gradient(135deg,#111 50%,#eee 50%)!important}
+.ios-panel .theme-label{font-size:9px!important}
+.ios-panel .settings-footer{margin-top:auto;color:#aaa!important;font-size:10px!important;line-height:1.6}
+.ios-panel .settings-footer a{color:#ccc!important}
+#settings-drawer{font-family:var(--font-display)}
+#menu-fab{top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));bottom:auto;width:44px;height:44px;background:#12121299!important;color:white!important;border:1px solid #ffffff50!important;box-shadow:none!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#menu-fab svg{width:22px;height:22px}
+#menu-fab:hover{transform:none;background:#222!important;border-color:#fff!important}
+body.is-idle #menu-fab{transform:none}
+#mobile-scene-pill,#pwa-install-banner,#mic-prompt{display:none!important}
+body.studio-clean #menu-fab,body.studio-clean #status-toast{display:none!important}
+body.studio-clean{cursor:none}
+body.studio-clean #hud{cursor:none}
+body.is-idle .marquee-ticker:not(.hidden){opacity:1;transform:none;pointer-events:auto}
+body.studio-clean .resize-handle,body.studio-clean .unified-drag-handle{display:none!important}
+body.studio-clean #qr-overlay,body.studio-clean .media-card,body.studio-clean .text-banner,body.studio-clean .clock-widget{cursor:none}
+@media(max-width:600px){.ios-panel{border-radius:0;max-width:100vw;padding:16px 18px max(24px,env(safe-area-inset-bottom));height:100dvh}.studio-scene-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.ios-panel,.settings-drawer,#menu-fab{transition:none!important}}

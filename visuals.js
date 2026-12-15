@@ -167,6 +167,7 @@ class VisualEngine {
       }
     ];
 
+    this.themes.push({id:'silver-mono',category:'dark',name:'SILVER MONO',primary:'#F5F5F5',secondary:'#C0C0C0',accent:'#707070',glow:'rgba(255,255,255,0.12)',bgTop:'#101114',bgBottom:'#020203'});
     // 7 Pure 3D Geometric Engines (Selected for Maximum Kinetic Impact & Swiss Rigor)
     this.scenes = [
       { id: 'geodesic',    name: 'CH 01 // 3D GEODESIC SPECTRUM' },
@@ -175,7 +176,8 @@ class VisualEngine {
       { id: 'synchrotron', name: 'CH 04 // 3D QUANTUM SYNCHROTRON' },
       { id: 'monolith',    name: 'CH 05 // 3D MATRIX MONOLITH' },
       { id: 'stellation',  name: 'CH 06 // 3D POLYHEDRAL STELLATION' },
-      { id: 'cyberhelix',  name: 'CH 07 // 3D CYBER HELIX LATTICE' }
+      { id: 'cyberhelix',  name: 'CH 07 // 3D CYBER HELIX LATTICE' },
+      { id: 'silverwave', name: 'CH 08 // SILVER WAVE' }
     ];
     this.currentScene = 0;
 
@@ -494,7 +496,7 @@ class VisualEngine {
 
     // Subtle Cinematic Camera Shake on heavy bass kick
     const bassImpulse = Math.max(0, this.smoothBass - 0.52);
-    const kick = bassImpulse * 4.5;
+    const kick = this.studioMode==='background' ? 0 : bassImpulse * 4.5;
     const shakeX = kick > 0.05 ? (Math.random() - 0.5) * kick : 0;
     const shakeY = kick > 0.05 ? (Math.random() - 0.5) * kick : 0;
 
@@ -526,13 +528,16 @@ class VisualEngine {
       case 6:
         this.render3DCyberHelix(ctx, W, H, theme, audio, dt);
         break;
+      case 7:
+        this.renderSilverWave(ctx,W,H,theme);
+        break;
     }
 
     ctx.restore();
 
     // 3. Cinematic Quantum Warp Pulse on Scene Transition
     if (this.transitionProgress > 0.01) {
-      this.renderCinematicWarp(ctx, W, H, theme);
+      if(this.studioMode!=='background')this.renderCinematicWarp(ctx, W, H, theme);
       this.transitionProgress = Math.max(0, this.transitionProgress - dt * 2.8);
     }
 
@@ -544,6 +549,28 @@ class VisualEngine {
       ctx.fillRect(0, 0, W, H);
       ctx.restore();
     }
+  }
+
+  // 08 — low-distraction cinematic wave; 3D perspective projected on Canvas 2D.
+  renderSilverWave(ctx,W,H,theme){
+    const t=this.time*0.52, strength=this.studioIntensity??0.5;
+    const horizon=H*0.53, spread=H*(0.095+0.12*strength+0.12*this.smoothVol);
+    const cols=Math.min(100,Math.max(46,Math.floor(W/13))), rows=28;
+    ctx.save();ctx.lineJoin='round';
+    for(let r=rows-1;r>=0;r--){
+      const depth=r/(rows-1),persp=1-depth*0.72;
+      ctx.globalAlpha=(0.10+0.58*persp)*(.35+.65*strength);
+      ctx.strokeStyle=r%5===0?theme.primary:theme.secondary;ctx.lineWidth=r%5===0?1.15:0.6;
+      ctx.beginPath();
+      for(let i=0;i<=cols;i++){
+        const u=i/cols,x=(u-.5)*W*(1.12+depth*.45)+W*.5;
+        const w=Math.sin(u*8.2+t+depth*4.6)*.62+Math.sin(u*15.1-t*.58+depth*7.5)*.24;
+        const y=horizon+H*(.31-depth*.45)+w*spread*persp;
+        if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 
   // --- CINEMATIC QUANTUM WARP FLASH & APERTURE SHUTTER ---

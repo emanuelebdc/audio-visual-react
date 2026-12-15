@@ -1,3 +1,10 @@
+## 5.8.0 — 2026-12-15
+
+- Silver Studio: monochrome settings with five focused tabs and a clean screen mode for external video capture.
+- Eighth scene Silver Wave, thirteenth palette Silver Mono, calm background default.
+- Background, Audio Reactive and Ambient modes; explicit microphone activation, sensitivity, motion speed and intensity, saved scene and rotation interval.
+- Existing QR modes and local ZIP support preserved.
+
 ## 5.7.0 — 2026-12-15
 
 - Independent image-only QR overlay, six responsive sizes, 30-second auto cadence / 8-second hold, manual Q, five transition choices.

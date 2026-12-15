@@ -6,7 +6,7 @@
   "display": "standalone",
   "background_color": "#050505",
   "theme_color": "#050505",
-  "description": "Audio-reactive 3D geometric studio visualizer and stage backdrop with 7 geometric engines, Minimal & Turbo modes, and offline PWA capability.",
+  "description": "Audio-reactive 3D geometric studio visualizer and stage backdrop with 8 geometric engines, Minimal & Turbo modes, and offline PWA capability.",
   "icons": [
     {
       "src": "assets/icon-192.png",
