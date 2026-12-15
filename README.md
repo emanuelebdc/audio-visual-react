@@ -41,7 +41,7 @@ I built **AUDIO VISUAL REACT** in Milan to establish a new gold standard for bro
 
 ---
 
-## ✦ The 7 Kinetic Geometric Channels (3D Engines)
+## ✦ The 8 Kinetic Channels
 
 Every channel is built on pure geometric mathematics, calculating 3D perspective projections, vertex noise perturbations, polygon face lighting, and depth sorting in real time:
 
@@ -81,6 +81,8 @@ Every channel is built on pure geometric mathematics, calculating 3D perspective
   - **Atmospheric Cyber Atrium**: Undulating 3D perspective floor and ceiling vector meshes receding into infinite distance with vertical data conduit beams.
 
 ---
+
+- **CH 08 // SILVER WAVE**: layered procedural perspective waves, tuned for low-distraction screen backgrounds.
 
 ## ✦ Silver Studio — Creator Workflow
 
@@ -124,7 +126,7 @@ Open settings with the single gear button. Five tabs: Visual, Audio, Overlay, Pl
 - **Motion Profiles (Minimal vs. Turbo)**:
   - **Minimal**: Calibrated for keynote speeches, live interviews, and distraction-free webcam backdrops. Crisp vector lines and serene motion.
   - **Turbo**: High-energy broadcast mode with particle sparks, warp speed, and explosive transient spikes.
-- **7 Curated Atmospheric Palettes**:
+- **13 Curated Atmospheric Palettes**:
   - **Cobalt Horizon**: Electric Cyan `#00F0FF` + Cobalt Blue `#0072FF` on Deep Obsidian Slate.
   - **Campari Nocturne**: Intense Campari Red `#FF1A35` + Radiant Amber `#FF7A00` on Roasted Crimson.
   - **Emerald Cyber**: Acid Lime `#00FF88` + Matrix Mint `#00E5FF` on Cyber Pine.
@@ -156,16 +158,16 @@ Designed from the ground up for mobile broadcasting and instant smartphone opera
 
 | Key | Action | Details |
 |:---:|---|---|
-| <kbd>1</kbd> – <kbd>7</kbd> | **Direct Scene Select** | Lock directly into channels 01 through 07 |
+| <kbd>1</kbd> – <kbd>8</kbd> | **Direct Scene Select** | Lock directly into channels 01 through 08 |
 | <kbd>→</kbd> / <kbd>↓</kbd> | **Next Scene** | Advance to next 3D geometric engine |
 | <kbd>←</kbd> / <kbd>↑</kbd> | **Previous Scene** | Cycle backward through scenes |
-| <kbd>Space</kbd> | **Next Atmosphere Palette** | Cycle through the 7 curated color themes |
+| <kbd>Space</kbd> | **Next Atmosphere Palette** | Cycle through the 13 curated color themes |
 | <kbd>R</kbd> | **Randomize & Auto-Rotate** | Pick a random scene & theme, resume auto-rotation |
 | <kbd>T</kbd> | **Toggle Marquee Ticker** | Show / hide the digital LED marquee ticker tape |
 | <kbd>S</kbd> | **Toggle Spectrogram** | Show / hide the 1/3 screen bottom frequency dock |
 | <kbd>M</kbd> | **Mute / Unmute Microphone** | Toggle microphone input stream |
 | <kbd>F</kbd> | **Toggle Fullscreen** | Expand to edge-to-edge broadcast display |
-| <kbd>H</kbd> | **Zero-HUD Mode** | Hide all cards, pills, and buttons for clean capture |
+| <kbd>H</kbd> | **Clean Screen** | Hide controls; keep configured overlays |
 | <kbd>Esc</kbd> | **Close Drawer / Exit Fullscreen** | Restore focus and dismiss active overlay |
 
 ---
@@ -178,9 +180,9 @@ Designed from the ground up for mobile broadcasting and instant smartphone opera
 | **Tecnologie Core** | HTML5 Canvas 2D (con calcolo prospettico 3D custom), Web Audio API, Vanilla ES6+ |
 | **Dipendenze 3D Esterne** | **0** (Zero Three.js, zero WebGL shaders, zero librerie npm grafiche) |
 | **Prestazioni Grafiche** | Locked **60 FPS** su Canvas 2D con depth sorting e vertex noise real-time |
-| **Motori Geometrici** | **7 Canali 3D** (Geodesic Spectrum, Hyper Tesseract, Cyber Warp Tunnel, ecc.) |
+| **Motori Geometrici** | **8 scene procedurali** (Geodesic Spectrum, Hyper Tesseract, Cyber Warp Tunnel, ecc.) |
 | **Analisi Acustica** | Fast Fourier Transform (`fftSize: 512`, `smoothingTimeConstant: 0.8`), RMS metering |
-| **Design System** | Swiss Total Bold: 7 atmosfere cromatiche (inclusa Swiss Paper White light mode) |
+| **Design System** | Silver Studio: 13 atmosfere cromatiche (inclusa Swiss Paper White light mode) |
 | **Controlli Broadcast** | HUD a scomparsa (<kbd>H</kbd>), marquee LED digitale (<kbd>T</kbd>), stazioni QR riposizionabili |
 | **Accessibilità & Ergonomia** | Conforme alla costituzione di Emanuele BDC (testo >=16px, focus-visible WCAG AA) |
 | **Privacy e Dati** | 100% Locale, elaborazione audio in RAM senza registrazione su server, safeStorageSet |
@@ -193,7 +195,7 @@ Designed from the ground up for mobile broadcasting and instant smartphone opera
 audio-visual-react/
 ├── index.html           # Semantic HTML5 stage layout & ARIA dialog drawer
 ├── style.css            # Swiss Total Bold design system, 100dvh, :focus-visible
-├── visuals.js           # 5 Pure 3D geometric Canvas engines (zero external 3D libs)
+├── visuals.js           # 8 procedural Canvas scenes (zero external 3D libs)
 ├── app.js               # Web Audio API graph, safeStorageSet, touch & keyboard loop
 ├── qrcode.min.js        # Bundled zero-dependency offline QR code generator
 ├── manifest.webmanifest # PWA configuration (standalone, display-override)
