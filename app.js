@@ -284,6 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const stage=byId('studio-stage'), shell=byId('stage-shell'), splash=byId('avr-splash');
   let format=['16:9','9:16','1:1','full'].includes(safeStorageGet('avr_format'))?safeStorageGet('avr_format'):'16:9';
   byId('studio-format').value=format;
+  const fullscreenOption=byId('launch-fullscreen');fullscreenOption.checked=safeStorageGet('avr_launch_fullscreen')!=='false';fullscreenOption.addEventListener('change',()=>safeStorageSet('avr_launch_fullscreen',String(fullscreenOption.checked)));
   function fitStage(){
     const availableW=shell.clientWidth||innerWidth, availableH=shell.clientHeight||innerHeight;
     const label=appRunning?0:28, w=Math.max(1,availableW),h=Math.max(1,availableH-label);
@@ -291,7 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sw=Math.min(w,h*ratio),sh=Math.min(h,w/ratio);
     stage.style.width=Math.floor(sw)+'px';stage.style.height=Math.floor(sh)+'px';
     byId('preview-format').textContent=format==='full'?'FULL':format;
-    engine.resize();qrController?.fit();
+    engine.preview=!appRunning;engine.resize();qrController?.fit();
   }
   byId('studio-format').addEventListener('change',()=>{format=byId('studio-format').value;safeStorageSet('avr_format',format);fitStage();});
   window.addEventListener('resize',fitStage);
@@ -347,6 +348,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if(!ok&&!isMicActive){byId('setup-status').textContent='Microfono non disponibile. Riprova o scegli Background.';return;}
     }
     byId('setup-status').textContent='';safeStorageSet('avr_last_session',JSON.stringify(snapshot()));
+    if(fullscreenOption.checked&&!document.fullscreenElement&&document.documentElement.requestFullscreen){try{const p=document.documentElement.requestFullscreen();if(p?.catch)p.catch(()=>{});}catch(_){}}
     appRunning=true;cleanScreen=true;isDrawerOpen=false;
     document.body.classList.remove('avr-setup');document.body.classList.add('studio-clean','avr-running');
     settingsDrawer.setAttribute('inert','');settingsDrawer.classList.add('hidden');
@@ -358,9 +360,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if(!appRunning)return;appRunning=false;cleanScreen=false;isDrawerOpen=true;
     document.body.classList.remove('studio-clean','avr-running');document.body.classList.add('avr-setup');
     settingsDrawer.removeAttribute('inert');settingsDrawer.classList.remove('hidden');
-    stopMic();if(clipRecorder&&clipRecorder.state==='recording')clipRecorder.stop();
+    stopMic();if(document.fullscreenElement&&document.exitFullscreen){try{const p=document.exitFullscreen();if(p?.catch)p.catch(()=>{});}catch(_){}}if(clipRecorder&&clipRecorder.state==='recording')clipRecorder.stop();
     fitStage();renderMediaContent();byId('start-studio').focus();
   }
+  document.addEventListener('fullscreenchange',()=>{if(appRunning&&!document.fullscreenElement)returnToSetup();});
   function setClean(on){if(on)startStudio();else returnToSetup();}
   byId('start-studio').addEventListener('click',startStudio);
   byId('resume-session').addEventListener('click',()=>{const raw=safeStorageGet('avr_last_session');if(raw){try{restoreConfig(JSON.parse(raw),true);}catch(_){byId('setup-status').textContent='Ultima sessione non disponibile.';}}else startStudio();});
@@ -1888,7 +1891,7 @@ document.addEventListener('DOMContentLoaded', () => {
   statusToast?.classList.remove('visible');
 
   // Presets contain only whitelisted scalar configuration values, never uploaded images.
-  const allowedKeys=new Set(['avr_mode','avr_format','avr_scene','avr_intensity','avr_speed','avr_sensitivity','avr_rotation','avr_autorotate','avr_qr_period','avr_qr_hold','avr_qr_position','avr_title_position','avr_image_position','avr_subtitle','avr_color_foreground','avr_color_accent','avr_color_background','broadcast_theme_index','broadcast_motion_style','broadcast_show_text','broadcast_show_media','broadcast_show_qr','broadcast_show_img','broadcast_show_clock','broadcast_show_marquee','broadcast_show_spectrogram','broadcast_unified_stack','broadcast_banner_text','broadcast_marquee_text','broadcast_marquee_color','broadcast_marquee_size','broadcast_text_size','broadcast_media_size','broadcast_qr_mode','broadcast_qr_size','broadcast_qr_effect','broadcast_qr_url','broadcast_qr_x','broadcast_qr_y']);
+  const allowedKeys=new Set(['avr_mode','avr_format','avr_launch_fullscreen','avr_scene','avr_intensity','avr_speed','avr_sensitivity','avr_rotation','avr_autorotate','avr_qr_period','avr_qr_hold','avr_qr_position','avr_title_position','avr_image_position','avr_subtitle','avr_color_foreground','avr_color_accent','avr_color_background','broadcast_theme_index','broadcast_motion_style','broadcast_show_text','broadcast_show_media','broadcast_show_qr','broadcast_show_img','broadcast_show_clock','broadcast_show_marquee','broadcast_show_spectrogram','broadcast_unified_stack','broadcast_banner_text','broadcast_marquee_text','broadcast_marquee_color','broadcast_marquee_size','broadcast_text_size','broadcast_media_size','broadcast_qr_mode','broadcast_qr_size','broadcast_qr_effect','broadcast_qr_url','broadcast_qr_x','broadcast_qr_y']);
   function snapshot(){const settings={};for(const k of allowedKeys){const v=safeStorageGet(k);if(v!==null)settings[k]=v;}return {schema:1,settings};}
   function restoreConfig(data,launch=false){
     if(!data||data.schema!==1||!data.settings||Array.isArray(data.settings)||typeof data.settings!=='object')throw Error('Formato preset non valido');

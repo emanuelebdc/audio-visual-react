@@ -1,5 +1,5 @@
-const CACHE_NAME = 'audio-visual-react-v601';
-const ASSETS = ['./','./index.html','./style.css?v=601','./app.js?v=601','./visuals.js?v=601','./qrcode.min.js?v=601','./qr-overlay.js?v=601','./manifest.webmanifest','./assets/ema-portrait.jpg','./assets/icon-192.png','./assets/icon-512.png','./assets/apple-touch-icon.png','./LICENSE','./THIRD-PARTY-NOTICES.md'];
+const CACHE_NAME = 'audio-visual-react-v602';
+const ASSETS = ['./','./index.html','./style.css?v=602','./app.js?v=602','./visuals.js?v=602','./qrcode.min.js?v=602','./qr-overlay.js?v=602','./manifest.webmanifest','./assets/ema-portrait.jpg','./assets/icon-192.png','./assets/icon-512.png','./assets/apple-touch-icon.png','./LICENSE','./THIRD-PARTY-NOTICES.md'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('audio-visual-react-')&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch', event => {

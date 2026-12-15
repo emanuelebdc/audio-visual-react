@@ -84,8 +84,8 @@ Every channel is built on pure geometric mathematics, calculating 3D perspective
 
 - **CH 08 // SILVER WAVE**: layered procedural perspective waves, tuned for low-distraction screen backgrounds.
 
-## ✦ Creator Studio 6.0
-Start with the short splash, configure the live preview, choose 16:9 / 9:16 / 1:1 / fit, then select **Avvia studio**. Escape or double tap returns to setup. The preview targets 30 FPS to reduce work before recording. Presets and JSON contain scalar settings, not uploaded images. The optional clip export records the canvas at its current preview pixel dimensions, without audio or overlays, when the browser supports MediaRecorder and canvas capture. It is not a guaranteed Full HD or 4K export. Use OBS or another screen recorder for the complete stage.
+## ✦ Creator Studio 6.0 — Desktop Screencast First
+Start with the short splash, configure the live preview, choose 16:9 / 9:16 / 1:1 / fit, then select **Avvia studio**. Escape or double tap returns to setup. The preview targets 30 FPS and caps device pixel ratio at 1 before recording. Desktop setup prioritizes a large 16:9 preview and a compact sidebar; fullscreen on launch is optional and subject to browser permissions. Presets and JSON contain scalar settings, not uploaded images. The optional clip export records the canvas at its current preview pixel dimensions, without audio or overlays, when the browser supports MediaRecorder and canvas capture. It is not a guaranteed Full HD or 4K export. Use OBS or another screen recorder for the complete stage.
 
 ## ✦ Silver Studio — Creator Workflow
 

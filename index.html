@@ -24,7 +24,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=601">
+  <link rel="stylesheet" href="style.css?v=602">
 </head>
 <body class="avr-setup avr-boot">
   <div id="avr-splash" role="status" aria-label="Avvio Audio Visual React"><img src="assets/icon-192.png" width="72" height="72" alt=""><strong>AUDIO<br>VISUAL REACT</strong></div>
@@ -170,7 +170,7 @@
         <circle cx="12" cy="12" r="3"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="7"/>
       </svg>
     </button>
-  </div></div><div id="preview-label"><span>ANTEPRIMA LIVE</span><span id="preview-format">16:9</span></div></div>
+  </div></div><div id="preview-label"><span>ANTEPRIMA SCREENCAST</span><span id="preview-format">16:9</span></div></div>
   <!-- Setup -->
   <main id="settings-drawer" class="settings-drawer" aria-labelledby="settings-title">
     <div class="settings-backdrop"></div>
@@ -181,7 +181,7 @@
       <div class="settings-header ios-header">
         <div class="settings-header-title">
           <span class="settings-tag">AUDIO VISUAL REACT</span>
-          <h2 id="settings-title">Configura.</h2>
+          <h2 id="settings-title">Configura.</h2><p class="screencast-intro">Il tuo sfondo per screencast.</p>
         </div>
         <button id="settings-close-btn" class="settings-close-btn ios-close-btn" title="Avvia studio" aria-label="Avvia studio">→</button>
       </div>
@@ -288,7 +288,7 @@
             <span id="active-scene-name" class="scene-active-tag">01 GEODESIC</span>
           </div>
 
-          <div class="ios-row-item-col"><label class="ios-sublabel" for="studio-format">FORMATO</label><select id="studio-format" class="ios-dropdown-select"><option value="16:9">16:9 · YouTube</option><option value="9:16">9:16 · Shorts</option><option value="1:1">1:1 · Square</option><option value="full">Adatta allo schermo</option></select></div>
+          <div class="ios-row-item-col"><label class="ios-sublabel" for="studio-format">FORMATO</label><select id="studio-format" class="ios-dropdown-select"><option value="16:9">16:9 · Screencast / YouTube</option><option value="9:16">9:16 · Shorts</option><option value="1:1">1:1 · Square</option><option value="full">Adatta allo schermo</option></select></div>
           <div class="studio-mode-grid" aria-label="Modalità">
             <button type="button" data-studio-mode="background" class="active" aria-pressed="true">Background</button>
             <button type="button" data-studio-mode="reactive" aria-pressed="false">Audio reactive</button>
@@ -577,13 +577,13 @@
       </div>
 
       </div>
-      <div class="setup-bottom"><p id="setup-status" role="status" class="studio-note"></p><div class="setup-actions"><button id="resume-session" type="button" class="huge-action-btn">Riprendi ultima</button><button id="start-studio" type="button" class="huge-action-btn studio-primary">Avvia studio →</button></div><p class="setup-hint">ESC / doppio tap per tornare al setup</p></div>
+      <div class="setup-bottom"><label class="launch-fullscreen"><input id="launch-fullscreen" type="checkbox" checked> Schermo intero all’avvio</label><p id="setup-status" role="status" class="studio-note"></p><div class="setup-actions"><button id="resume-session" type="button" class="huge-action-btn">Riprendi ultima</button><button id="start-studio" type="button" class="huge-action-btn studio-primary">Avvia studio →</button></div><p class="setup-hint">ESC / doppio clic per tornare al setup</p></div>
     </div>
   </main>
 
-  <script src="qrcode.min.js?v=601"></script>
-  <script src="visuals.js?v=601"></script>
-  <script src="qr-overlay.js?v=601"></script>
-  <script src="app.js?v=601"></script>
+  <script src="qrcode.min.js?v=602"></script>
+  <script src="visuals.js?v=602"></script>
+  <script src="qr-overlay.js?v=602"></script>
+  <script src="app.js?v=602"></script>
 </body>
 </html>

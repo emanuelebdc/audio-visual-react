@@ -1,5 +1,5 @@
 ## 6.0.0 — 2026-12-15
-- iPhone-first Splash → Setup → Studio with live preview, format presets and clean playback.
+- Desktop screencast-first, iPhone-inspired Splash → Setup → Studio with live preview, format presets and clean playback.
 - Progressive overlay settings, custom colors, QR timing/position, subtitles, presets and JSON import/export.
 - Optional browser-dependent silent canvas clip export; screen recorder remains necessary for overlay capture.
 - Lightweight startup, 30 fps preview target, no microphone permission until explicit activation.

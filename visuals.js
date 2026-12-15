@@ -251,9 +251,10 @@ class VisualEngine {
     const rect=this.canvas.parentElement?.getBoundingClientRect();
     this.width=Math.max(1,Math.round(rect?.width||window.innerWidth));
     this.height=Math.max(1,Math.round(rect?.height||window.innerHeight));
-    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.canvas.width = Math.floor(this.width * this.dpr);
-    this.canvas.height = Math.floor(this.height * this.dpr);
+    this.dpr = Math.min(window.devicePixelRatio || 1, this.preview ? 1 : 2);
+    const w=Math.floor(this.width*this.dpr),h=Math.floor(this.height*this.dpr);
+    if(this.canvas.width===w&&this.canvas.height===h&&this._lastDpr===this.dpr)return;
+    this._lastDpr=this.dpr;this.canvas.width=w;this.canvas.height=h;
     this.ctx.setTransform(1, 0, 0, 1, 0, 0);
     this.ctx.scale(this.dpr, this.dpr);
     this.initFilmGrain();
