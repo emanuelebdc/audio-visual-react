@@ -1,0 +1,2 @@
+# QA
+Chromium: standalone file mode, 12 preset thumbnails, shape selection, QR image upload, six sizes, 30-second periodic cycle at 9s and 31s (simulated elapsed time), zoom effect selection, Play, Escape, UI language, setting persistence. Layout at 1600/1024/450/320px. Service worker install and offline reload via localhost. No page errors. Real physical phone QR scan, non-Chromium browsers and screen-recording applications not tested.

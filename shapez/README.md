@@ -1,0 +1,4 @@
+# SHAPEZ — Monochrome
+Open index.html after extracting the archive. No installation, CDN, account, microphone or network needed. Select a geometry, palette, speed, format and optional overlays, then PLAY. Esc or double-click returns to setup. For QR and logo select a local image (PNG/JPEG/WebP). QR displays the image only: the app does not generate or verify QR codes. Size S–XXXL. The repeating mode shows the overlay for 8 seconds of every 30-second cycle, including the first cycle. Images stay in browser storage when permitted. For an installable PWA, serve this folder via HTTPS or localhost (python -m http.server); load once online for offline caching. For screencasts use an external screen recorder.
+ 
+Private non-commercial use only for original code and artwork. Font licences are included in this folder. Made with ♥ in Milan by Emanuele BDC.

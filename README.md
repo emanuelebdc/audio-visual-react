@@ -1,5 +1,7 @@
 # AUDIO VISUAL REACT — 3D Geometric Audio-Reactive Studio Visualizer & Stage Backdrop
 
+**New mini app:** [SHAPEZ — Monochrome](https://audio-visual-react.pages.dev/shapez/) · Offline geometry backgrounds for screencasts.
+
 <p align="center">
   <img src="assets/social-preview.jpg" alt="Audio Visual React Social Cover Artwork" width="100%">
 </p>
